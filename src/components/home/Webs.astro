@@ -32,7 +32,7 @@ const names = ['ubero', 'daless', 'vinacer'] as const;
               </div>
               <button type="button" class="picture" data-gallery={name} aria-haspopup="dialog" aria-label={item.openLabel}>
                 <span class="mat">
-                  <img {...covers[name]} alt={item.coverAlt} loading="lazy" />
+                  <img {...covers[name]} alt={item.coverAlt} fetchpriority="low" />
                 </span>
                 <span class="expand"><Icon name="frame" /> {t.open}</span>
               </button>
