@@ -1,34 +1,39 @@
 import { defineMiddleware } from 'astro:middleware';
+import { LANG_COOKIE, preferredLang } from '@/i18n/preference';
+import { getLocalizedPath } from '@/i18n/utils';
 
 /**
- * Browser-language detection.
+ * Language detection for un-prefixed (English) entry points: visitors who prefer
+ * Spanish go to the `/es` equivalent, keeping the query string. Browsers keep the
+ * hash on their own. The response depends on the visitor, so it declares `Vary`
+ * and the redirect is never stored.
  *
- * On the FIRST visit to an un-prefixed (English) root route, if the browser
- * prefers Spanish (`Accept-Language` starts with `es`), redirect to the `/es`
- * equivalent. We only act on root entry points — once the user has navigated
- * (or already chose a language via the toggle), we never force a redirect.
- *
- * Only routes rendered on-demand (`prerender = false`) hit this at request
- * time; static pages run it at build time and are skipped by the guards below.
+ * Only routes rendered on demand (`prerender = false`) reach this at request time.
  */
-
-// Un-prefixed routes we are willing to redirect on first visit.
 const REDIRECTABLE_PATHS = new Set(['/', '/projects', '/projects/']);
 
-export const onRequest = defineMiddleware(async (context, next) => {
-  const { request, url } = context;
-  const pathname = url.pathname;
+export const onRequest = defineMiddleware(async ({ request, url, cookies }, next) => {
+  if (!REDIRECTABLE_PATHS.has(url.pathname)) return next();
 
-  if (REDIRECTABLE_PATHS.has(pathname)) {
-    const accept = request.headers.get('accept-language') ?? '';
-    const prefersSpanish = accept.trim().toLowerCase().startsWith('es');
+  const lang = preferredLang({
+    acceptLanguage: request.headers.get('accept-language'),
+    chosen: cookies.get(LANG_COOKIE)?.value,
+    referer: request.headers.get('referer'),
+    origin: url.origin,
+  });
 
-    if (prefersSpanish) {
-      const target =
-        pathname === '/' ? '/es' : `/es${pathname.replace(/\/$/, '')}`;
-      return context.redirect(target, 302);
-    }
+  if (lang === 'es') {
+    return new Response(null, {
+      status: 302,
+      headers: {
+        Location: getLocalizedPath(url, 'es') + url.search,
+        'Cache-Control': 'private, no-store',
+        Vary: 'Accept-Language, Cookie',
+      },
+    });
   }
 
-  return next();
+  const response = await next();
+  response.headers.append('Vary', 'Accept-Language, Cookie');
+  return response;
 });
