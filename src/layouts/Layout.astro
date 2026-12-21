@@ -8,108 +8,20 @@ import { ClientRouter } from 'astro:transitions';
 import { ChatWidget } from '@/components/ChatWidget';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
+import Seo from '@/components/Seo.astro';
 import { getLangFromUrl } from '@/i18n/utils';
+import { pageJsonLd, SITE } from '@/lib/seo';
 
 interface Props {
   title: string;
   description: string;
+  /** Turn off for pages that exist in one language only. */
+  alternates?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, alternates } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
-const ogLocale = lang === 'es' ? 'es_ES' : 'en_US';
-const canonicalURL = new URL(Astro.url.pathname, 'https://cesarmoreno.dev');
-
-// hreflang alternates (EN at /, ES at /es)
-const path = Astro.url.pathname;
-const isEs = path === '/es' || path.startsWith('/es/');
-const basePath = isEs ? (path.replace(/^\/es/, '') || '/') : path;
-const enHref = new URL(basePath, 'https://cesarmoreno.dev').href;
-const esHref = new URL('/es' + (basePath === '/' ? '' : basePath), 'https://cesarmoreno.dev').href;
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfilePage",
-      mainEntity: { "@id": "https://cesarmoreno.dev/#person" },
-      url: canonicalURL.href,
-      name: title,
-      description,
-    },
-    {
-      "@type": "Person",
-      "@id": "https://cesarmoreno.dev/#person",
-      name: "Cesar Moreno",
-      jobTitle: "Principal Engineer · AI Systems & Product",
-      url: "https://cesarmoreno.dev",
-      image: "https://cesarmoreno.dev/og-image.png",
-      description:
-        "Principal Engineer · AI Systems & Product. I build the right product with AI — and ship it to production fast. 13 years shipping production systems.",
-      sameAs: [
-        "https://linkedin.com/in/morenodev",
-        "https://github.com/cmorenogit",
-      ],
-      worksFor: {
-        "@type": "Organization",
-        name: "Apprecio",
-        url: "https://apprecio.com",
-      },
-      hasOccupation: {
-        "@type": "Occupation",
-        name: "Principal Engineer · AI Systems & Product",
-        skills:
-          "TypeScript, AI Agents, LLM Orchestration, Multi-Agent Systems, Node.js, React, NestJS, Microservices, PostgreSQL, AWS",
-      },
-      knowsAbout: [
-        "TypeScript",
-        "JavaScript",
-        "AI Agents",
-        "LLM Orchestration",
-        "Multi-Agent Systems",
-        "Microservices",
-        "Node.js",
-        "React",
-        "Automation",
-        "Astro",
-        "Transformers.js",
-        "WebGPU",
-      ],
-    },
-    {
-      "@type": "ItemList",
-      name: "Featured Projects",
-      url: "https://cesarmoreno.dev/#projects",
-      numberOfItems: 4,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Agentes Hub",
-          url: "https://github.com/cmorenogit/agentes-hub",
-          description:
-            "Multi-agent system for automated PR code reviews with 97.5% token savings",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "ContextForge",
-          url: "https://github.com/cmorenogit/contextforge",
-          description:
-            "MCP server in Rust for persistent semantic memory for AI coding assistants",
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Claude Statusline",
-          url: "https://github.com/cmorenogit/claude-statusline",
-          description:
-            "Rich two-line statusline for Claude Code CLI with context usage and rate limits",
-        },
-      ],
-    },
-  ],
-};
+const jsonLd = pageJsonLd(title, description, new URL(Astro.url.pathname, SITE).href);
 ---
 
 <html lang={lang}>
@@ -117,37 +29,7 @@ const jsonLd = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <ClientRouter />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="keywords" content="AI Product Engineer, Principal Engineer, AI Systems, LLM Orchestration, Multi-Agent Systems, Product Engineering, TypeScript, Rust, RAG, LATAM" />
-    <meta name="author" content="Cesar Moreno" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={canonicalURL.href} />
-    <link rel="alternate" hreflang="en" href={enHref} />
-    <link rel="alternate" hreflang="es" href={esHref} />
-    <link rel="alternate" hreflang="x-default" href={enHref} />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content={ogLocale} />
-    <meta property="og:url" content={canonicalURL.href} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="Cesar Moreno" />
-    <meta property="og:image" content="https://cesarmoreno.dev/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://cesarmoreno.dev/og-image.png" />
-
-    <!-- JSON-LD -->
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <Seo title={title} description={description} jsonLd={jsonLd} alternates={alternates} />
   </head>
   <body class="antialiased">
     <slot />

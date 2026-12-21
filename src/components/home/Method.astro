@@ -1,0 +1,26 @@
+---
+import type { HomeContent } from '@/data/home';
+import Icon from './Icon.astro';
+
+interface Props {
+  t: HomeContent['method'];
+}
+
+const { t } = Astro.props;
+---
+
+<section class="page method m1" id="metodo">
+  <div>
+    <p class="tag">{t.tag}</p>
+    <h2>{t.heading}</h2>
+  </div>
+  <div>
+    <p class="lead-words">{t.lead}</p>
+    {t.body.map((text) => <p>{text}</p>)}
+  </div>
+  <div class="example-question">
+    <span class="tag">{t.exampleTag}</span>
+    <p>{t.example}</p>
+    <button type="button" class="link tint" data-open="rentabilidad" aria-haspopup="dialog">{t.exampleCta} <Icon name="arrow" /></button>
+  </div>
+</section>

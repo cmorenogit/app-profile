@@ -1,0 +1,98 @@
+---
+import { getHomeContent } from '@/data/home';
+import { galleryShots, studioImages } from '@/data/home/media';
+import { getLocalizedPath, type Lang } from '@/i18n/utils';
+import HomeLayout from '@/layouts/HomeLayout.astro';
+import Agents from './Agents.astro';
+import Contact from './Contact.astro';
+import Hero from './Hero.astro';
+import Method from './Method.astro';
+import Projects from './Projects.astro';
+import Webs from './Webs.astro';
+import CalculatorDialog from './dialogs/CalculatorDialog.astro';
+import CaseDialog from './dialogs/CaseDialog.astro';
+import GalleryDialog from './dialogs/GalleryDialog.astro';
+import MenuDialog from './dialogs/MenuDialog.astro';
+import MessageDialog from './dialogs/MessageDialog.astro';
+import ScribeDialog from './dialogs/ScribeDialog.astro';
+import StatuslineDialog from './dialogs/StatuslineDialog.astro';
+import StudioDialog from './dialogs/StudioDialog.astro';
+import WebDetailDialog from './dialogs/WebDetailDialog.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getHomeContent(lang);
+const switchLang: Lang = lang === 'es' ? 'en' : 'es';
+const languageSwitch = {
+  switchLang,
+  switchHref: getLocalizedPath(Astro.url, switchLang) + Astro.url.search,
+};
+
+/** What the page script needs to update images and text. See `src/scripts/home.ts`. */
+const data = {
+  lang,
+  works: Object.fromEntries(
+    Object.entries(t.gallery.works).map(([name, work]) => [
+      name,
+      {
+        ...work,
+        shots: work.shots.map((shot, i) => ({
+          ...shot,
+          ...galleryShots[name as keyof typeof galleryShots][i],
+        })),
+      },
+    ]),
+  ),
+  devices: { mobile: t.gallery.mobile, desktop: t.gallery.desktop },
+  studio: {
+    enlarge: t.studio.enlarge,
+    heading: t.studio.heading,
+    fitHeading: t.studio.fitHeading,
+    views: Object.fromEntries(
+      Object.entries(t.studio.views).map(([view, text]) => [
+        view,
+        { ...text, image: studioImages[view as keyof typeof studioImages] },
+      ]),
+    ),
+  },
+  calculator: t.calculator.messages,
+  message: { required: t.message.required, modes: t.message.modes },
+};
+---
+
+<HomeLayout title={t.meta.title} description={t.meta.description} content={t}>
+  <a class="skip" href="#contenido">{t.a11y.skip}</a>
+  <div class="portfolio" id="portada">
+    <Hero t={t} {...languageSwitch} />
+    <main id="contenido" tabindex="-1">
+      <Agents t={t} />
+      <span class="legacy-anchor" id="work"></span>
+      <Webs t={t.webs} />
+      <Projects t={t.projects} />
+      <span class="legacy-anchor" id="approach"></span>
+      <span class="legacy-anchor" id="experience"></span>
+      <Method t={t.method} />
+    </main>
+    <span class="legacy-anchor" id="contact"></span>
+    <Contact t={t.contact} />
+  </div>
+  <div class="overlays">
+    <MenuDialog t={t} {...languageSwitch} />
+    <StudioDialog t={t.studio} />
+    <CaseDialog t={t} />
+    <CalculatorDialog t={t.calculator} />
+    <GalleryDialog t={t.gallery} />
+    <ScribeDialog t={t.projects.scribeProof} />
+    <StatuslineDialog t={t.projects.statuslineProof} />
+    <WebDetailDialog t={t} />
+    <MessageDialog t={t.message} />
+  </div>
+  <script type="application/json" id="home-data" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</HomeLayout>
+
+<script>
+  import '@/scripts/home';
+</script>

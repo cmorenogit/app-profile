@@ -1,0 +1,29 @@
+---
+import { LINKEDIN_URL, type HomeContent } from '@/data/home';
+import Dialog from '../Dialog.astro';
+import Icon from '../Icon.astro';
+
+interface Props {
+  t: HomeContent;
+  switchHref: string;
+  switchLang: string;
+}
+
+const { t, switchHref, switchLang } = Astro.props;
+const { nav } = t;
+const links = [
+  ['#contenido', nav.menuAgents],
+  ['#webs', nav.menuWebs],
+  ['#scribe', nav.menuProjects],
+  ['#metodo', nav.method],
+  ['#contacto', nav.contact],
+];
+---
+
+<Dialog id="navegar" class="small-pop" heading="César Moreno" close={nav.closeMenu}>
+  <nav class="routes" aria-label={t.a11y.menuNav}>
+    {links.map(([href, label]) => <a href={href}>{label} <Icon name="down" /></a>)}
+    <a href={LINKEDIN_URL} target="_blank" rel="noopener" data-track="linkedin">LinkedIn <Icon name="external" /></a>
+    <a href={switchHref} lang={switchLang} hreflang={switchLang} data-lang-switch={switchLang}>{nav.switchLong} <Icon name="arrow" /></a>
+  </nav>
+</Dialog>

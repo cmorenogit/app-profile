@@ -1,0 +1,86 @@
+---
+import { STATUSLINE_URL, type HomeContent } from '@/data/home';
+import Icon from './Icon.astro';
+import Toggle from './Toggle.astro';
+
+interface Props {
+  t: HomeContent['projects'];
+}
+
+const { t } = Astro.props;
+const { scribe, statusline } = t;
+const stages = ['before', 'live', 'after'] as const;
+const fills = ['30%', '90%', '40%'];
+
+// Heights of the two voices in the waveform, one bar every 4 units.
+const team = [5.9, 7.9, 41.9, 42.4, 17.4, 7.1, 31.7, 32.1, 7.9, 4.6, 3, 3, 23.5, 35.8, 40.3, 14.5, 32.5, 33.3, 37.9, 42.8, 44, 34.6, 7.1, 32.5, 12.8, 3.4, 35, 29.2, 37, 29.2, 26.4, 36.2, 9.6, 4.6, 35.4, 27.2, 35, 25.5, 15.3, 41.9, 37.9, 28.8, 4.2, 38.3, 40.7, 39.5, 29.6, 30.9, 23.5, 4.2, 3, 3];
+const mine = [31.3, 27.6, 33.8, 44, 34.6, 26, 22.7, 4.6, 3, 3, 3, 3, 18.6, 34.6, 30.9, 44, 36.2, 27.2, 31.7, 20.6, 29.6, 24.7, 33.3, 40.3, 26, 37.9, 27.6, 16.1, 33.3, 36.2, 41.1, 30.5, 16.9, 26, 30.5, 32.1, 23.1, 20.6, 42.4, 37, 29.2, 7.9, 34.6, 25.5, 21, 23.1, 10, 3, 3, 3, 3, 3];
+const waveform = [
+  ...team.map((height, i) => ({ x: 2 + i * 4, height, fill: '#aec2de' })),
+  ...mine.map((height, i) => ({ x: 224 + i * 4, height, fill: '#64ffda' })),
+];
+---
+
+<section class="page personal" aria-label={t.label}>
+  <span class="legacy-anchor" id="built"></span>
+  <span class="legacy-anchor" id="projects"></span>
+  <article id="scribe" class="project s1">
+    <div class="copy">
+      <p class="tag">{t.label} <span>/ 01</span></p>
+      <h2>Scribe</h2>
+      <h3>{scribe.question}</h3>
+      {scribe.body.map((text) => <p>{text}</p>)}
+      <button type="button" class="link tint" data-open="prueba" aria-haspopup="dialog">{scribe.cta} <Icon name="arrow" /></button>
+    </div>
+    <div class="scene night" role="group" aria-label={scribe.meeting}>
+      <div class="meeting-head"><span class="tag">{scribe.meeting}</span><span class="scene-mark" aria-hidden="true">Scribe</span></div>
+      <Toggle class="stages" set="scene" label={scribe.stages} active="live" options={stages.map((value) => ({ value, label: scribe[value].label }))} />
+      <div class="scenes" aria-live="polite" aria-atomic="true">
+        {
+          stages.map((stage) => (
+            <div data-panel="scene" data-value={stage} hidden={stage !== 'live'}>
+              {stage === 'live' && (
+                <svg class="onda" aria-hidden="true" viewBox="0 0 432 46" preserveAspectRatio="none">
+                  {waveform.map(({ x, height, fill }) => (
+                    <rect x={x} y={(23 - height / 2).toFixed(2)} width="2.6" height={height} rx="1.3" fill={fill} />
+                  ))}
+                </svg>
+              )}
+              <div class="voice-label">{scribe[stage].voice}</div>
+              <p>{scribe[stage].said}</p>
+              <div class="voice-label mine">{scribe[stage].mine}</div>
+              <p set:html={scribe[stage].reply} />
+            </div>
+          ))
+        }
+      </div>
+      <div class="outcomes" aria-live="polite" aria-atomic="true">
+        {stages.map((stage) => <p class="outcome" data-panel="scene" data-value={stage} hidden={stage !== 'live'} set:html={scribe[stage].outcome} />)}
+      </div>
+    </div>
+  </article>
+  <article id="claude" class="project c1">
+    <div class="copy">
+      <p class="tag">{t.label} <span>/ 02</span></p>
+      <h2>Claude Statusline</h2>
+      <h3>{statusline.question}</h3>
+      {statusline.body.map((text) => <p>{text}</p>)}
+      <div class="proof-actions">
+        <button type="button" class="link tint" data-open="barra" aria-haspopup="dialog">{statusline.cta} <Icon name="arrow" /></button>
+        <a class="link tint" href={STATUSLINE_URL} target="_blank" rel="noopener">{statusline.github} <Icon name="external" /></a>
+      </div>
+    </div>
+    <div class="monitor night" role="group" aria-label={statusline.session}>
+      <div class="monitor-head"><span class="tag">{statusline.sessionTag}</span><strong>16:50</strong></div>
+      <div class="terminal">
+        <div class="repo-line"><span><Icon name="folder" /> {statusline.repo}</span><span class="branch"><Icon name="branch" /> {statusline.branch}</span><span><i>+24</i> / <i>−6</i></span></div>
+        <p class="session-meta" set:html={statusline.meta} />
+        <div class="reads">
+          {statusline.reads.map(([label, value], i) => <div class:list={{ limit: i === 1 }}><span>{label}</span><i aria-hidden="true" style={`--fill:${fills[i]}`}></i><b>{value}</b></div>)}
+        </div>
+        <p class="key">{statusline.key}</p>
+      </div>
+      <p class="consequence" set:html={statusline.consequence} />
+    </div>
+  </article>
+</section>

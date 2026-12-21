@@ -1,0 +1,41 @@
+---
+import { LINKEDIN_URL, type HomeContent } from '@/data/home';
+import Dialog from '../Dialog.astro';
+import Icon from '../Icon.astro';
+
+interface Props {
+  t: HomeContent['message'];
+}
+
+const { t } = Astro.props;
+const { modes } = t;
+---
+
+<Dialog id="consulta" class="small-pop" heading={t.heading} close={t.close} keepOpen>
+  <div class="pad">
+    <p class="tag">{t.tag}</p>
+    <form id="ask" method="dialog" autocomplete="off">
+      <p id="subject" class="summary">{modes.new.subject}</p>
+      <p class="note" id="message-note">{t.note}</p>
+      <label for="message" id="question">{modes.new.question}</label>
+      <textarea id="message" rows="5" maxlength="400" required aria-describedby="message-note" placeholder={modes.new.placeholder}></textarea>
+      <div class="inline-status" id="copy-failed" role="alert" hidden>
+        <span set:html={t.failed} />
+        <a class="link" href={LINKEDIN_URL} target="_blank" rel="noopener" data-track="linkedin">{t.openLinkedin} <Icon name="external" /></a>
+      </div>
+      <div class="form-actions">
+        <button class="pill dark" type="submit">{t.copy} <Icon name="arrow" /></button>
+      </div>
+    </form>
+    <div id="copied" hidden>
+      <h3 tabindex="-1">{t.copied}</h3>
+      <p class="summary">{t.copiedBody}</p>
+      <p id="echo" class="quote"></p>
+      <p class="note">{t.copiedNote}</p>
+      <div class="form-actions">
+        <a class="pill dark" href={LINKEDIN_URL} target="_blank" rel="noopener" data-track="linkedin">{t.openLinkedin} <Icon name="external" /></a>
+        <button type="button" class="link tint" id="edit-message"><Icon name="back" /> {t.edit}</button>
+      </div>
+    </div>
+  </div>
+</Dialog>

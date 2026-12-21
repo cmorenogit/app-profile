@@ -17,7 +17,7 @@ export const getStaticPaths: GetStaticPaths = () => {
 const { project, prev, next } = Astro.props;
 ---
 
-<Layout title={`${project.title} — Cesar Moreno`} description={project.description}>
+<Layout title={`${project.title} — Cesar Moreno`} description={project.description} alternates={false}>
   <div class="mx-auto max-w-3xl px-6 py-12 lg:py-24">
     <!-- Back link (dynamic based on ?from=archive) -->
     <a

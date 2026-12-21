@@ -1,0 +1,38 @@
+---
+import type { HomeContent } from '@/data/home';
+import Dialog from '../Dialog.astro';
+
+interface Props {
+  t: HomeContent['calculator'];
+}
+
+const { t } = Astro.props;
+const fields = [
+  { id: 'margin', label: t.margin, max: 999999, value: 75 },
+  { id: 'cost', label: t.cost, max: 999999, value: 300 },
+  { id: 'extra', label: t.extra, max: 9999, value: 6 },
+];
+---
+
+<Dialog id="rentabilidad" heading={t.heading} close={t.close}>
+  <div class="pad">
+    <p class="tag">{t.tag}</p>
+    <p class="summary">{t.summary}</p>
+    <p>{t.body}</p>
+    <p class="note" id="profit-instructions">{t.instructions}</p>
+    <form id="projection" method="dialog" autocomplete="off" aria-describedby="profit-instructions">
+      <div class="figures">
+        {fields.map(({ id, label, max, value }) => <label for={id}>{label}<input id={id} inputmode="numeric" type="number" required min="0" step="1" max={max} value={value} /></label>)}
+      </div>
+      <div class="return" id="projection-result" aria-live="polite" aria-atomic="true">
+        <p class="summary" id="threshold"></p>
+        <p id="net"></p>
+      </div>
+      <button type="button" class="link tint" id="original-values">{t.reset}</button>
+    </form>
+    <details class="log-book" id="measure-sales">
+      <summary>{t.measure}</summary>
+      {t.measureBody.map((text) => <p>{text}</p>)}
+    </details>
+  </div>
+</Dialog>

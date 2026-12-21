@@ -1,0 +1,41 @@
+---
+import type { HomeContent } from '@/data/home';
+import { statuslineImages } from '@/data/home/media';
+import Dialog from '../Dialog.astro';
+import Evidence from '../Evidence.astro';
+import Toggle from '../Toggle.astro';
+
+interface Props {
+  t: HomeContent['projects']['statuslineProof'];
+}
+
+const { t } = Astro.props;
+const formats = [
+  { value: 'full', image: statuslineImages.full, zoom: statuslineImages.fullZoom, ...t.full },
+  { value: 'compact', image: statuslineImages.compact, zoom: statuslineImages.compactZoom, ...t.compact },
+];
+---
+
+<Dialog id="barra" class="terminal-dialog" heading="Claude Statusline" close={t.close}>
+  <div class="pad">
+    <p class="tag">{t.tag}</p>
+    <p class="summary">{t.summary}</p>
+    <Toggle class="tabs" set="bar" label={t.group} active="full" options={formats} />
+    <div class="bar-proof" aria-live="polite">
+      {
+        formats.map(({ value, image, zoom, alt, caption }) => (
+          <figure data-panel="bar" data-value={value} hidden={value !== 'full'}>
+            <img {...image} alt={alt} loading="lazy" />
+            <div class="magnified">
+              <span class="tag">{t.zoom}</span>
+              <img {...zoom} alt="" loading="lazy" />
+            </div>
+            <figcaption>{caption}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <Evidence items={t.evidence} />
+    <p class="note">{t.note}</p>
+  </div>
+</Dialog>

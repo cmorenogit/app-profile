@@ -1,0 +1,24 @@
+---
+import type { HomeContent } from '@/data/home';
+import { studioImages } from '@/data/home/media';
+import Icon from './Icon.astro';
+
+interface Props {
+  view: keyof typeof studioImages;
+  t: HomeContent['studio'];
+  id?: string;
+  imageId?: string;
+}
+
+const { view, t, id, imageId } = Astro.props;
+const { alt } = t.views[view];
+---
+
+<button
+  type="button"
+  id={id}
+  class="studio-open"
+  data-studio={view}
+  aria-haspopup="dialog"
+  aria-label={`${t.enlarge}: ${alt}`}
+><img id={imageId} {...studioImages[view]} alt={alt} loading="lazy" /><span class="enlarge" aria-hidden="true"><Icon name="expand" /></span></button>

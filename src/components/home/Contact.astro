@@ -1,0 +1,34 @@
+---
+import { LINKEDIN_URL, type HomeContent } from '@/data/home';
+import Icon from './Icon.astro';
+import Monogram from './Monogram.astro';
+
+interface Props {
+  t: HomeContent['contact'];
+}
+
+const { t } = Astro.props;
+---
+
+<footer class="night foot f1" id="contacto">
+  <div class="page">
+    <div class="reach">
+      <div class="network">
+        <p class="tag">{t.tag}</p>
+        <h2 set:html={t.heading} />
+        <p>{t.body}</p>
+        <a class="pill" href={LINKEDIN_URL} target="_blank" rel="noopener" data-track="linkedin"><svg viewBox="0 0 24 24" class="icon" fill="currentColor" aria-hidden="true"><path d="M3.1 8.4h3.8V21H3.1zM5 2a2.2 2.2 0 1 1 0 4.4A2.2 2.2 0 0 1 5 2ZM9.5 8.4h3.7v1.7h.1c.5-1 1.8-2.1 3.8-2.1 4.1 0 4.9 2.6 4.9 6V21h-3.9v-6.2c0-1.5 0-3.4-2.1-3.4s-2.6 1.6-2.6 3.3V21H9.5z"></path></svg> {t.linkedin} <Icon name="external" /></a>
+      </div>
+      <div class="consult">
+        <h3>{t.webHeading}</h3>
+        <p>{t.webBody}</p>
+        <small>{t.webNote}</small>
+        <div class="cta-set">
+          <button type="button" class="outline" data-message="new" aria-haspopup="dialog">{t.fromScratch} <Icon name="diagonal" /></button>
+          <button type="button" class="outline" data-message="change" aria-haspopup="dialog">{t.improve} <Icon name="diagonal" /></button>
+        </div>
+      </div>
+    </div>
+    <div class="sign"><span class="brand"><Monogram /> César Moreno</span><a href="#portada"><span>{t.top}</span> <Icon name="up" /></a></div>
+  </div>
+</footer>

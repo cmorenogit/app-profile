@@ -1,0 +1,49 @@
+---
+import type { HomeContent } from '@/data/home';
+import { covers } from '@/data/home/media';
+import Icon from './Icon.astro';
+
+interface Props {
+  t: HomeContent['webs'];
+}
+
+const { t } = Astro.props;
+const names = ['ubero', 'daless', 'vinacer'] as const;
+---
+
+<section id="webs" class="webs night w1">
+  <div class="page">
+    <div class="lead">
+      <div>
+        <p class="tag">{t.tag}</p>
+        <h2>{t.heading}</h2>
+      </div>
+      <p>{t.lead}</p>
+    </div>
+    <div class="collection">
+      {
+        names.map((name) => {
+          const item = t.items[name];
+          return (
+            <article class="web">
+              <div class="website-name">
+                <h3>{item.name}</h3>
+                <span class:list={['tag', { ongoing: name === 'vinacer' }]}>{item.status}</span>
+              </div>
+              <button type="button" class="picture" data-gallery={name} aria-haspopup="dialog" aria-label={item.openLabel}>
+                <span class="mat">
+                  <img {...covers[name]} alt={item.coverAlt} loading="lazy" />
+                </span>
+                <span class="expand"><Icon name="frame" /> {t.open}</span>
+              </button>
+              <p>{item.body}</p>
+              <button type="button" class="web-proof" data-detail={name} aria-haspopup="dialog">
+                <span>{item.cta}</span> <Icon name="arrow" />
+              </button>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

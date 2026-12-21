@@ -1,0 +1,29 @@
+---
+/** Group of buttons that shows one panel at a time. Panels use the same `set` and `value`. */
+interface Props {
+  set: string;
+  label: string;
+  options: { value: string; label: string }[];
+  active: string;
+  controls?: string;
+  class?: string;
+}
+
+const { set, label, options, active, controls, class: className = 'switch' } = Astro.props;
+---
+
+<div class={className} role="group" aria-label={label}>
+  {
+    options.map((option) => (
+      <button
+        type="button"
+        data-set={set}
+        data-value={option.value}
+        aria-pressed={String(option.value === active)}
+        aria-controls={controls}
+      >
+        {option.label}
+      </button>
+    ))
+  }
+</div>

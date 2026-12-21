@@ -1,0 +1,27 @@
+---
+import type { HomeContent } from '@/data/home';
+import { studioImages } from '@/data/home/media';
+import Dialog from '../Dialog.astro';
+
+interface Props {
+  t: HomeContent['studio'];
+}
+
+const { t } = Astro.props;
+const views = ['keychain', 'series', 'relief'] as const;
+const first = studioImages.series;
+---
+
+<Dialog id="ampliar" heading={t.heading} close={t.close}>
+  <button slot="header" type="button" id="zoom-photo" class="zoom-pct" aria-label={t.zoom} aria-pressed="false" aria-controls="studio-canvas">2×</button>
+  <figure>
+    <div class="studio-canvas" id="studio-canvas" role="group" aria-label={t.canvas}>
+      <img id="close-up" src={first.src} width={first.width} height={first.height} alt={t.views.series.alt} loading="lazy" />
+    </div>
+    <div class="switch" role="group" aria-label={t.group}>
+      {views.map((view) => <button type="button" data-enlarged={view} aria-controls="close-up" aria-pressed={String(view === 'series')}>{t.views[view].label}</button>)}
+    </div>
+    <figcaption id="view-caption" aria-live="polite" aria-atomic="true">{t.views.series.detail}</figcaption>
+  </figure>
+  <p id="zoom-help" class="zoom-hint" hidden>{t.zoomHelp}</p>
+</Dialog>

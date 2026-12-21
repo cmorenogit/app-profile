@@ -1,0 +1,89 @@
+---
+import type { HomeContent } from '@/data/home';
+import { uberoFilters, vinacerNames } from '@/data/home/media';
+import Dialog from '../Dialog.astro';
+import Icon from '../Icon.astro';
+import Toggle from '../Toggle.astro';
+
+interface Props {
+  t: HomeContent;
+}
+
+const { t } = Astro.props;
+const { ubero, daless, vinacer, close } = t.webDetail;
+const { works } = t.gallery;
+const foods = ['cocoa', 'coffee'] as const;
+const names = ['one', 'two'] as const;
+---
+
+<Dialog id="detalle" heading={works.ubero.title} close={close}>
+  <div class="pad">
+    <div data-panel="web" data-value="ubero" data-case-study hidden>
+      <p class="tag">{ubero.tag}</p>
+      <p class="summary">{ubero.summary}</p>
+      <p>{ubero.body}</p>
+      <Toggle class="tabs" set="food" label={ubero.group} active="cocoa" options={foods.map((value) => ({ value, label: ubero[value].label }))} />
+      <div class="food-proof" aria-live="polite">
+        {
+          foods.map((food) => {
+            const { mobile, desktop } = uberoFilters[food];
+            return (
+              <figure data-panel="food" data-value={food} hidden={food !== 'cocoa'}>
+                <figcaption>{ubero[food].caption}</figcaption>
+                <picture>
+                  <source media="(max-width: 599px)" srcset={mobile.src} width={mobile.width} height={mobile.height} />
+                  <img {...desktop} alt={ubero[food].alt} loading="lazy" />
+                </picture>
+              </figure>
+            );
+          })
+        }
+      </div>
+      <p class="note">{ubero.note}</p>
+    </div>
+    <div data-panel="web" data-value="daless" data-case-study hidden>
+      <p class="tag">{daless.tag}</p>
+      <p class="summary">{daless.summary}</p>
+      {daless.body.map((text) => <p>{text}</p>)}
+      <Toggle
+        set="route"
+        label={daless.group}
+        active="visible"
+        controls="route-sample"
+        options={[
+          { value: 'visible', label: daless.visible.label },
+          { value: 'hidden', label: daless.hidden.label },
+        ]}
+      />
+      <div id="route-sample" aria-live="polite" aria-atomic="true">
+        <div data-panel="route" data-value="visible">
+          <p class="summary">{daless.visible.summary}</p>
+          <p>{daless.visible.body}</p>
+        </div>
+        <div data-panel="route" data-value="hidden" hidden>
+          <p class="summary">{daless.hidden.summary}</p>
+          <p>{daless.hidden.body}</p>
+        </div>
+      </div>
+      <p>{daless.filters}</p>
+      <button type="button" class="link tint" id="see-catalog" aria-haspopup="dialog">{daless.cta} <Icon name="frame" /></button>
+      <p class="note">{daless.note}</p>
+    </div>
+    <div data-panel="web" data-value="vinacer" data-case-study hidden>
+      <p class="tag">{vinacer.tag}</p>
+      <p class="summary">{vinacer.summary}</p>
+      <p>{vinacer.body}</p>
+      <Toggle class="tabs" set="names" label={vinacer.group} active="one" options={names.map((value) => ({ value, label: vinacer[value].label }))} />
+      <div class="names-proof" aria-live="polite">
+        {
+          names.map((value) => (
+            <figure data-panel="names" data-value={value} hidden={value !== 'one'}>
+              <img {...vinacerNames[value]} alt={vinacer[value].alt} loading="lazy" />
+              <figcaption>{vinacer[value].caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Dialog>

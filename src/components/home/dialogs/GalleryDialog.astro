@@ -1,0 +1,37 @@
+---
+import type { HomeContent } from '@/data/home';
+import { galleryShots } from '@/data/home/media';
+import Dialog from '../Dialog.astro';
+import Icon from '../Icon.astro';
+
+interface Props {
+  t: HomeContent['gallery'];
+}
+
+const { t } = Astro.props;
+const first = t.works.ubero;
+const image = galleryShots.ubero[0].mobile;
+---
+
+<Dialog id="galeria" class="gallery" heading={first.title} close={t.close}>
+  <div class="gallery-controls">
+    <div class="gallery-group">
+      <span class="tag" id="image-section">{t.section}</span>
+      <div class="tabs" role="group" aria-labelledby="image-section">
+        {[0, 1, 2].map((i) => <button type="button" data-shot={i} aria-pressed={String(i === 0)} hidden={i === 2}>{t.works.daless.shots[i].label}</button>)}
+      </div>
+    </div>
+    <div class="gallery-group">
+      <span class="tag" id="image-format">{t.format}</span>
+      <div class="tabs" role="group" aria-labelledby="image-format">
+        <button type="button" data-device="mobile" aria-pressed="true">{t.mobile}</button>
+        <button type="button" data-device="desktop" aria-pressed="false">{t.desktop}</button>
+      </div>
+    </div>
+  </div>
+  <figure class="picture-view">
+    <figcaption id="gallery-description" aria-live="polite">{first.shots[0].text}</figcaption>
+    <button type="button" class="link tint" id="gallery-proof" aria-haspopup="dialog"><span>{first.proof}</span> <Icon name="arrow" /></button>
+    <div class="gallery-image"><img id="large-image" src={image.src} width={image.width} height={image.height} alt={first.shots[0].text} loading="lazy" /></div>
+  </figure>
+</Dialog>

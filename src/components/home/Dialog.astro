@@ -1,0 +1,28 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  heading: string;
+  close: string;
+  class?: string;
+  /** Keeps the dialog open when the backdrop is clicked, to protect typed text. */
+  keepOpen?: boolean;
+}
+
+const { id, heading, close, class: className, keepOpen } = Astro.props;
+---
+
+<dialog
+  id={id}
+  class:list={['pop', className]}
+  aria-labelledby={`${id}-heading`}
+  data-keep-open={keepOpen ? '' : undefined}
+>
+  <div class="pop-header">
+    <h2 id={`${id}-heading`}>{heading}</h2>
+    <slot name="header" />
+    <button type="button" data-close aria-label={close}><Icon name="close" /></button>
+  </div>
+  <slot />
+</dialog>
