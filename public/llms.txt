@@ -1,42 +1,34 @@
-# Cesar Moreno — Full Stack Engineer · AI
+# César Moreno — Product engineer · AI Engineering
 
-> I build AI systems that think, act, and scale — from multi-agent orchestration to production platforms across LATAM.
+> I design and build websites and apps. I create AI agents and connect them to a company's systems. 13 years building software.
 
 ## About
 
-Full Stack Engineer specializing in AI with 13+ years of production experience. Currently at Apprecio, building automation solutions with AI agents across a multi-tenant rewards platform serving 500K+ users in 6 LATAM countries.
+Systems engineer specializing in product engineering and AI Engineering. Principal Engineer · AI Systems & Product at Apprecio. Works in Spanish and English.
 
-## Key Achievements
+## Agents: what is delegated and what a person decides
 
-- 97.5% token cost reduction in AI agent systems through intelligent caching
-- 40% faster product delivery through AI-powered workflow automation
-- 25% microservice performance improvement across 13+ services
-- Multi-tenant platform with full data isolation across 6 countries
+- Sales and payments: an agent connected to Telegram and a shop's cash register reads receipts, looks for duplicates and suggests which order a payment belongs to. It records the payment only after the team confirms.
+- 3D workshop: an agent generated 22 bases and 22 raised names for a batch of custom keychains, after the fit was tested and approved by hand.
+- Development: agents read a task, propose a plan, code and test the change once the plan is approved, and a separate agent reviews the code.
 
-## Core Expertise
+## Websites
 
-- AI Agents: Multi-model LLM orchestration (Claude, GPT-4, Gemini), Think→Act→Observe loops
-- Backend: TypeScript, Node.js, NestJS, Express, GraphQL, microservices
-- Frontend: React, Astro, Next.js, Tailwind CSS
-- Databases: PostgreSQL (RLS), Supabase, MongoDB, Redis
-- Cloud: AWS, Vercel, Docker, GitHub Actions
-- Testing: Playwright, Vitest
+- Ubero: product catalog with filters and an editor the client runs on their own. Live.
+- D'Aless Med: 104 products migrated to a panel run by the sales team, with old links redirected. Live.
+- Vinacer: personalized gift shop. In progress.
 
-## Featured Projects
+## Personal projects
 
-- Agentes Hub: Multi-agent system for automated PR code reviews with 97.5% token savings
-  https://github.com/cmorenogit/agentes-hub
-- Prompt Hub: Centralized prompt management with versioning, reduced drift by 80%
-  https://github.com/cmorenogit/prompt-hub
-- Prism: CLI tool orchestrating structured debates between Claude, GPT, and Gemini
-  https://github.com/cmorenogit/prism
-- Claude Statusline: Rich statusline for Claude Code CLI, published on npm
+- Scribe: prepares meetings and consults AI agents while listening. Hex does the live transcription.
+- Claude Statusline: status bar for Claude Code with project, branch, model, context and usage quotas.
   https://github.com/cmorenogit/claude-statusline
 
 ## Links
 
-- Portfolio: https://cesarmoreno.dev
+- Home (English): https://cesarmoreno.dev
+- Home (Spanish): https://cesarmoreno.dev/es
+- Projects: https://cesarmoreno.dev/projects
 - AI Playground: https://cesarmoreno.dev/playground
-- GitHub: https://github.com/cmorenogit
 - LinkedIn: https://linkedin.com/in/morenodev
-- Uses: https://cesarmoreno.dev/uses
+- GitHub: https://github.com/cmorenogit

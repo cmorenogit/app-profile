@@ -21,6 +21,8 @@ export default defineConfig({
     react(),
     sitemap({
       filter: (page) => !page.includes('/api/'),
+      // Same form as the canonical URLs: no trailing slash except for the root.
+      serialize: (item) => ({ ...item, url: item.url.replace(/(\.dev\/.+)\/$/, '$1') }),
     }),
   ],
   vite: {
