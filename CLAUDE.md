@@ -16,17 +16,20 @@ Portfolio personal con playground de ML demos. Deploy en Vercel.
 ```
 src/
 ├── pages/              # Routing (/, /archive, /playground, /uses, /api/chat)
-│   ├── index.astro     # Home
+│   ├── index.astro     # Home (EN); es/index.astro is the Spanish one
 │   ├── archive.astro   # Tabla proyectos pasados
 │   ├── playground.astro# ML demos interactivos
 │   ├── uses.astro      # Tech stack
 │   ├── 404.astro
 │   └── api/chat.ts     # Groq endpoint (rate limit, injection detection)
 ├── layouts/
-│   └── Layout.astro    # SEO + metadata + JSON-LD + ChatWidget
+│   ├── HomeLayout.astro# Home only: no ClientRouter, chat, Tailwind or global.css
+│   └── Layout.astro    # Other pages: SEO + ClientRouter + ChatWidget
 ├── components/
-│   ├── *.astro         # Server: About, Experience, Projects, Stats, Footer, Sidebar
-│   ├── *.tsx           # Client: Navigation, SpotlightCursor, ChatWidget
+│   ├── home/           # Home sections and dialogs (Astro, no framework)
+│   ├── Seo.astro       # Shared head: canonical, hreflang, Open Graph, JSON-LD
+│   ├── *.astro         # Server: ArchiveTable, ProjectCard, Stats, Footer
+│   ├── *.tsx           # Client: SpotlightCursor, ChatWidget
 │   └── playground/     # Demos de ML (React client-side)
 │       ├── PlaygroundApp.tsx    # Container + pill nav
 │       ├── DemoShell.tsx        # Wrapper común
@@ -39,13 +42,18 @@ src/
 │       ├── useMobileDetect.ts   # Mobile/iOS detection
 │       └── usePipelineManager.ts# Gestión de modelos HF
 ├── data/               # Contenido estático
+│   ├── home/           # Home copy (es.ts is the source, en.ts follows its type) and images
 │   ├── experience.ts, projects.ts, archive.ts, social.ts
 │   └── prerecorded-results.ts  # Fallback Whisper iOS
 ├── types/index.ts      # Experience, Project, ArchiveProject, SocialLink
+├── scripts/home.ts     # Home interactions (dialogs, galleries, calculator)
 ├── lib/
+│   ├── seo.ts                  # JSON-LD
+│   ├── break-even.ts           # Calculator logic
 │   └── portfolio-context.ts    # Contexto para chat API
 └── styles/
-    └── global.css      # CSS variables, theming
+    ├── home.css        # Home only, sized with container queries
+    └── global.css      # Other pages: CSS variables, theming
 ```
 
 ## Patrones
@@ -58,7 +66,7 @@ src/
 
 ## Tema
 
-- Dark único: navy (#0a192f) + accent cyan (#64ffda)
+- Home: noche (#0a192f), menta (#64ffda) y papel (#f8f6ef). Resto: dark único navy + menta
 - Fonts: Geist Sans/Mono
 - Responsive: mobile-first (sm:640, lg:1024)
 
@@ -77,7 +85,8 @@ SocialLink { name, url, icon: "github" | "linkedin" | "mail" }
 npm run dev      # Desarrollo
 npm run build    # Build producción
 npm run preview  # Preview build local
-npm test         # Vitest
+npm test         # Vitest (chat-security needs `npm run dev` and calls the real chat API)
+npx vitest run src/__tests__/{break-even,lang-preference,home-content}.test.ts  # Offline
 ```
 
 ## Convenciones
