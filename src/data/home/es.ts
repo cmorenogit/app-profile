@@ -300,7 +300,7 @@ export const es = {
         name: 'Vinacer',
         status: 'En desarrollo',
         openLabel: 'Ver capturas de la web de Vinacer, en desarrollo',
-        coverAlt: 'Una mujer sostiene dos cajas de regalo junto al logotipo de Vinacer.',
+        coverAlt: 'Logotipo de Vinacer sobre un fondo rosa.',
         body: 'Un nombre equivocado puede obligar al taller a rehacer un regalo. Diseño la tienda para que puedas revisar cada pieza: Marco en el soporte y Martín en el llavero.',
         cta: 'Ver los nombres por pieza',
       },

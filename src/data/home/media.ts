@@ -104,7 +104,7 @@ export const galleryShots = {
     { mobile: single('daless/filters-mobile', 390, 860), desktop: single('daless/filters-desktop', 1440, 861) },
   ],
   vinacer: [
-    { mobile: single('vinacer/store-mobile', 780, 1150), desktop: screen('vinacer/store-desktop', 2880 / 1468) },
+    { mobile: single('vinacer/store-mobile', 780, 528), desktop: screen('vinacer/store-desktop', 2880 / 796), detail: true },
     { mobile: vinacerNames.one, desktop: single('vinacer/names-desktop', 1096, 618), detail: true },
   ],
 };

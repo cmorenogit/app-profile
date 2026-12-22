@@ -294,7 +294,7 @@ export const en: HomeContent = {
         name: 'Vinacer',
         status: 'In progress',
         openLabel: 'See website screenshots of Vinacer, in progress',
-        coverAlt: 'A woman holds two gift boxes next to the Vinacer logo.',
+        coverAlt: 'The Vinacer logo on a pink background.',
         body: 'One wrong name can mean remaking a gift. I am designing the shop so you can check every piece: Marco on the stand and Martín on the keychain.',
         cta: 'See the name on each piece',
       },
