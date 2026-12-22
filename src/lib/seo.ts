@@ -66,12 +66,15 @@ export function homeJsonLd(t: HomeContent, url: string, lang: string) {
         mainEntity: { '@id': person['@id'] },
       },
       { ...person, description: t.meta.description },
-      itemList(t.webs.heading, [
-        ...[ubero, daless, vinacer].map(({ name, body }) => ({
+      itemList(
+        t.webs.heading,
+        [ubero, daless, vinacer].map(({ name, body }) => ({
           name,
           description: body,
           url: `${url}#webs`,
         })),
+      ),
+      itemList(t.projects.label, [
         { name: 'Scribe', description: t.projects.scribe.body[0], url: `${url}#scribe` },
         {
           name: 'Claude Statusline',
