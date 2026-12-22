@@ -24,7 +24,7 @@ button{padding:0;border:0;background:none;text-align:inherit;line-height:1.25}
 .cm{width:1.83em;flex:none;color:var(--mint)}
 .skip{position:fixed;top:3px;left:8px;padding:6px 20px;clip-path:inset(50%);background:#fff;z-index:12;pointer-events:none}
 .skip:focus{clip-path:none;pointer-events:auto}
-.portfolio{container:sitio / inline-size;margin-inline:auto;background:var(--paper);width:100%;max-width:1396px;box-shadow:0 0 0 1px #0a192f0d}
+.portfolio{container:sitio / inline-size;margin-inline:auto;width:100%}
 .overlays{container:ventana / inline-size;margin-inline:auto}
 .night{background:var(--ink);color:#f9f9f4;--text:var(--pale);--rule:var(--slate);--sage:var(--mint)}
 .night p{color:var(--text)}
@@ -681,3 +681,6 @@ h1,h2,h3{overflow-wrap:break-word}
 .stages button{overflow-wrap:anywhere}
 .reads>div{grid-template-columns:minmax(0,7.1em) minmax(0,1fr) max-content}
 .reads>div>span{white-space:normal}
+/* Wide screens: only the backgrounds stop at the sheet, so the content keeps its size and position. */
+.portfolio,.cover,.webs,.foot{--sheet:var(--ink);background:linear-gradient(var(--sheet),var(--sheet)) center/min(100%,1396px) 100% no-repeat}
+.portfolio{--sheet:var(--paper)}
