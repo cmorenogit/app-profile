@@ -43,7 +43,7 @@ const responsive = (path: string, widths: number[], ratio: number, sizes: string
 const cover = (name: string) =>
   responsive(
     `${name}/cover`,
-    [800, 1500],
+    [400, 800, 1200],
     1.875,
     '(min-width: 956px) 30vw, (min-width: 645px) 45vw, 92vw',
   );
