@@ -2,9 +2,9 @@
   "framework": "astro",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.cesarmoreno.dev" }],
-      "destination": "https://cesarmoreno.dev/:path*",
+      "destination": "https://cesarmoreno.dev/$1",
       "permanent": true
     }
   ],
