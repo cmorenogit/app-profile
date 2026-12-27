@@ -24,13 +24,7 @@ export const ui = {
     // Playground page
     'meta.playground.title': 'AI Playground | César Moreno',
     'meta.playground.description':
-      'Interactive AI demos running entirely in your browser. No server, no data collection — powered by Transformers.js.',
-    'playground.heading': 'AI Playground',
-    'playground.intro.pre': 'Interactive AI models running ',
-    'playground.intro.highlight': 'entirely in your browser',
-    'playground.intro.post':
-      '. No data is sent to any server — everything processes locally on your device.',
-    'playground.privacy.badge': '100% private — runs on your device',
+      'Try five AI models in your browser: sentiment, summaries, images, search by meaning and speech to text. They run on your device.',
 
     // Uses page
     'meta.uses.title': 'Uses | César Moreno',
@@ -73,13 +67,7 @@ export const ui = {
     // Playground page
     'meta.playground.title': 'AI Playground | César Moreno',
     'meta.playground.description':
-      'Demos interactivos de IA que se ejecutan por completo en tu navegador. Sin servidor, sin recolección de datos, con Transformers.js.',
-    'playground.heading': 'AI Playground',
-    'playground.intro.pre': 'Modelos de IA interactivos que se ejecutan ',
-    'playground.intro.highlight': 'por completo en tu navegador',
-    'playground.intro.post':
-      '. No se envían datos a ningún servidor: todo se procesa localmente en tu dispositivo.',
-    'playground.privacy.badge': '100% privado — se ejecuta en tu dispositivo',
+      'Prueba cinco modelos de IA en tu navegador: sentimiento, resúmenes, imágenes, búsqueda por significado y voz a texto. Funcionan en tu dispositivo.',
 
     // Uses page
     'meta.uses.title': 'Lo que uso | César Moreno',

@@ -1,0 +1,62 @@
+---
+import Icon from '@/components/home/Icon.astro';
+import Monogram from '@/components/home/Monogram.astro';
+import { playgroundStrings } from '@/i18n/playground';
+import { getLocalizedPath, useTranslations, type Lang } from '@/i18n/utils';
+import HomeLayout from '@/layouts/HomeLayout.astro';
+import { pageJsonLd, SITE } from '@/lib/seo';
+import '@/styles/playground.css';
+import { PlaygroundApp } from './PlaygroundApp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { hero } = playgroundStrings[lang];
+const t = useTranslations(lang);
+const title = t('meta.playground.title');
+const description = t('meta.playground.description');
+const homeHref = lang === 'es' ? '/es' : '/';
+const other: Lang = lang === 'es' ? 'en' : 'es';
+---
+
+<HomeLayout
+  title={title}
+  description={description}
+  jsonLd={pageJsonLd(title, description, new URL(Astro.url.pathname, SITE).href)}
+>
+  <a class="skip" href="#demos">{hero.skip}</a>
+  <div class="portfolio" id="top">
+    <div class="night cover">
+      <div class="page">
+        <header class="mast">
+          <a class="brand" href={homeHref}><Monogram /> César Moreno</a>
+          <div class="lab-nav">
+            <a href={homeHref}><Icon name="back" /> <span>{hero.back}</span></a>
+            <a
+              href={getLocalizedPath(Astro.url, other)}
+              lang={other}
+              hreflang={other}
+              aria-label={hero.switchLabel}>{other.toUpperCase()}</a>
+          </div>
+        </header>
+        <section class="lab-hero" aria-labelledby="title">
+          <p class="tag">{hero.tag}</p>
+          <h1 id="title">{hero.title[0]}<br /><span>{hero.title[1]}</span></h1>
+          <p>{hero.intro}</p>
+        </section>
+      </div>
+    </div>
+    <main id="demos" tabindex="-1">
+      <div class="page">
+        <PlaygroundApp lang={lang} client:load />
+      </div>
+    </main>
+    <footer class="night">
+      <div class="page">
+        <div class="sign"><a class="brand" href={homeHref}><Monogram /> César Moreno</a><a href="#top"><span>{hero.top}</span> <Icon name="up" /></a></div>
+      </div>
+    </footer>
+  </div>
+</HomeLayout>

@@ -1,310 +1,98 @@
-import { useState, useRef } from "react";
-import { DemoShell } from "./DemoShell";
-import { usePipelineManager } from "./usePipelineManager";
-import { useMobileDetect } from "./useMobileDetect";
-import { PRERECORDED_RESULTS } from "../../data/prerecorded-results";
-import { playgroundStrings, type PlaygroundStrings } from "../../i18n/playground";
+import { useEffect, useRef, useState } from 'react';
+import { Bar, DemoShell, percent, Result, type DemoProps } from './DemoShell';
+import { useDemo } from './useDemo';
+import { useMobileDetect } from './useMobileDetect';
 
-interface ClassificationResult {
+interface Match {
   label: string;
   score: number;
 }
 
-export function ImageDemo({ t = playgroundStrings.en }: { t?: PlaygroundStrings }) {
-  const [results, setResults] = useState<ClassificationResult[]>([]);
-  const [preview, setPreview] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [dragOver, setDragOver] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const cameraInputRef = useRef<HTMLInputElement>(null);
+const MAX_BYTES = 10 * 1024 * 1024;
 
-  const mobileInfo = useMobileDetect();
-  const isMobile = mobileInfo.isMobile;
-  const { loadModel, isLoading: isModelLoading, progress, loadedBytes, totalBytes, status } = usePipelineManager(
-    { task: "image-classification", modelId: "Xenova/vit-base-patch16-224", modelSizeMB: 88, mobileDtype: "q8" },
-    mobileInfo,
-  );
+export function ImageDemo({ demo, t }: DemoProps) {
+  const s = t.image;
+  const device = useMobileDetect();
+  const state = useDemo(demo, device);
+  const [matches, setMatches] = useState<Match[]>([]);
+  const [preview, setPreview] = useState('');
+  const [problem, setProblem] = useState('');
+  const [over, setOver] = useState(false);
+  const picker = useRef<HTMLInputElement>(null);
+  const camera = useRef<HTMLInputElement>(null);
 
-  const classify = async (file: File) => {
-    if (!file.type.startsWith("image/")) return;
-    if (file.size > 10 * 1024 * 1024) {
-      alert(t.image.mustBeUnder);
-      return;
-    }
+  useEffect(() => () => URL.revokeObjectURL(preview), [preview]);
 
+  const classify = (file?: File) => {
+    if (!file || state.busy) return;
+    if (!file.type.startsWith('image/')) return setProblem(s.notImage);
+    if (file.size > MAX_BYTES) return setProblem(s.tooBig);
     const url = URL.createObjectURL(file);
+    setProblem('');
+    setMatches([]);
     setPreview(url);
-    setIsLoading(true);
-    setResults([]);
-
-    try {
-      const pipe = await loadModel();
-      if (!pipe) return;
-      const output = await pipe(url);
-      setResults((output as ClassificationResult[]).slice(0, 5));
-    } catch (err) {
-      console.error("Image classification error:", err);
-    }
-    setIsLoading(false);
+    state.run(async (model) => setMatches(await model(url, { top_k: 5 })));
   };
 
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) classify(file);
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setDragOver(false);
-    const file = e.dataTransfer.files?.[0];
-    if (file) classify(file);
-  };
-
-  if (status === "fallback") {
-    return (
-      <DemoShell
-        title={t.demos.image.title}
-        howItWorks={t.image.howItWorks}
-        modelName="vit-base-patch16-224"
-        isLoading={false}
-        isFallback={true}
-        fallbackReason={t.image.fallbackReason}
-        modelSizeMB={88}
-        t={t.shell}
-      >
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          {PRERECORDED_RESULTS.image.map((r, i) => (
-            <div
-              key={i}
-              style={{
-                padding: "20px",
-                borderRadius: "10px",
-                border: "1px solid rgba(100, 255, 218, 0.15)",
-                background: "rgba(100, 255, 218, 0.05)",
-              }}
-            >
-              <span style={{ color: "#8892b0", fontSize: "12px", display: "block", marginBottom: "12px" }}>
-                {r.input.label}
-              </span>
-              <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                {(r.output.topResults as ClassificationResult[]).map((pred, j) => (
-                  <div key={j} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                    <div style={{ flex: 1 }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "4px" }}>
-                        <span style={{
-                          color: j === 0 ? "#64ffda" : "#a8b2d1",
-                          fontSize: "13px",
-                          fontWeight: j === 0 ? 600 : 400,
-                          textTransform: "capitalize",
-                        }}>
-                          {pred.label.replace(/_/g, " ")}
-                        </span>
-                        <span style={{ color: "#8892b0", fontSize: "12px", fontFamily: "'Geist Mono', monospace" }}>
-                          {(pred.score * 100).toFixed(1)}%
-                        </span>
-                      </div>
-                      <div style={{
-                        height: "4px",
-                        borderRadius: "2px",
-                        background: "rgba(100, 255, 218, 0.1)",
-                        overflow: "hidden",
-                      }}>
-                        <div style={{
-                          height: "100%",
-                          width: `${pred.score * 100}%`,
-                          borderRadius: "2px",
-                          background: j === 0
-                            ? "linear-gradient(90deg, #64ffda, #a78bfa)"
-                            : "rgba(100, 255, 218, 0.3)",
-                        }} />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </DemoShell>
-    );
-  }
+  const input = (ref: typeof picker, capture?: 'environment') => (
+    <input
+      ref={ref}
+      type="file"
+      accept="image/*"
+      capture={capture}
+      hidden
+      onChange={(e) => {
+        classify(e.target.files?.[0]);
+        e.target.value = '';
+      }}
+    />
+  );
 
   return (
     <DemoShell
-      title={t.demos.image.title}
-      howItWorks={t.image.howItWorks}
-      modelName="vit-base-patch16-224"
-      isLoading={isModelLoading}
-      progress={progress}
-      loadedBytes={loadedBytes}
-      totalBytes={totalBytes}
-      modelSizeMB={88}
-      t={t.shell}
+      demo={demo}
+      t={t}
+      state={state}
+      how={s.how}
+      running={s.running}
+      fallback={state.phase === 'fallback' ? { reason: t.shell.fallback, result: null } : null}
     >
-      {/* Drop zone */}
       <div
-        onClick={() => !isMobile && fileInputRef.current?.click()}
-        onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
-        onDragLeave={() => setDragOver(false)}
-        onDrop={handleDrop}
-        style={{
-          padding: preview ? "12px" : "40px 20px",
-          borderRadius: "10px",
-          border: `2px dashed ${dragOver ? "rgba(100, 255, 218, 0.4)" : "rgba(100, 255, 218, 0.15)"}`,
-          background: dragOver ? "rgba(100, 255, 218, 0.05)" : "rgba(17, 34, 64, 0.3)",
-          cursor: isMobile ? "default" : "pointer",
-          textAlign: "center",
-          transition: "border-color 0.2s, background 0.2s",
-          marginBottom: "16px",
+        className={`lab-drop${over ? ' over' : ''}`}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setOver(true);
+        }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setOver(false);
+          classify(e.dataTransfer.files[0]);
         }}
       >
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/*"
-          onChange={handleFile}
-          style={{ display: "none" }}
-        />
-        <input
-          ref={cameraInputRef}
-          type="file"
-          accept="image/*"
-          capture="environment"
-          onChange={handleFile}
-          style={{ display: "none" }}
-        />
-
-        {preview ? (
-          <img
-            src={preview}
-            alt="Uploaded preview"
-            style={{
-              maxWidth: "100%",
-              maxHeight: "300px",
-              borderRadius: "8px",
-              display: "block",
-              margin: "0 auto",
-            }}
-          />
-        ) : isMobile ? (
-          <>
-            <div style={{ fontSize: "32px", marginBottom: "12px" }}>📷</div>
-            <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
-              <button
-                onClick={(e) => { e.stopPropagation(); cameraInputRef.current?.click(); }}
-                style={{
-                  padding: "10px 20px",
-                  borderRadius: "8px",
-                  border: "1px solid rgba(100, 255, 218, 0.2)",
-                  background: "rgba(100, 255, 218, 0.1)",
-                  color: "#64ffda",
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  cursor: "pointer",
-                }}
-              >
-                {t.image.takePhoto}
-              </button>
-              <button
-                onClick={(e) => { e.stopPropagation(); fileInputRef.current?.click(); }}
-                style={{
-                  padding: "10px 20px",
-                  borderRadius: "8px",
-                  border: "1px solid rgba(100, 255, 218, 0.2)",
-                  background: "rgba(17, 34, 64, 0.5)",
-                  color: "#a8b2d1",
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  cursor: "pointer",
-                }}
-              >
-                {t.image.chooseGallery}
-              </button>
-            </div>
-            <p style={{ color: "#8892b0", fontSize: "12px", margin: "12px 0 0 0" }}>
-              {t.image.fileHint}
-            </p>
-          </>
-        ) : (
-          <>
-            <div style={{ fontSize: "32px", marginBottom: "12px" }}>📷</div>
-            <p style={{ color: "#a8b2d1", fontSize: "14px", margin: "0 0 4px 0" }}>
-              {t.image.dropPrompt}
-            </p>
-            <p style={{ color: "#8892b0", fontSize: "12px", margin: 0 }}>
-              {t.image.fileHint}
-            </p>
-          </>
-        )}
+        {input(picker)}
+        {input(camera, 'environment')}
+        {preview && <img src={preview} alt={s.preview} />}
+        <div className="lab-actions">
+          {device.hasCamera && (
+            <button type="button" className="pill" disabled={state.busy} onClick={() => camera.current?.click()}>{s.camera}</button>
+          )}
+          <button type="button" className={device.hasCamera ? 'outline' : 'pill'} disabled={state.busy} onClick={() => picker.current?.click()}>{s.choose}</button>
+        </div>
+        <small>{s.hint}{!device.hasCamera && `. ${s.drop}`}</small>
       </div>
-
-      {isLoading && !isModelLoading && (
-        <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "16px" }}>
-          <div style={{
-            width: "16px", height: "16px",
-            border: "2px solid rgba(100, 255, 218, 0.15)",
-            borderTop: "2px solid #64ffda",
-            borderRadius: "50%",
-            animation: "spin 0.8s linear infinite",
-          }} />
-          <span style={{ color: "#a8b2d1", fontSize: "13px" }}>{t.image.classifying}</span>
-          <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
-        </div>
-      )}
-
-      {/* Results */}
-      {results.length > 0 && (
-        <div style={{
-          padding: "20px",
-          borderRadius: "10px",
-          border: "1px solid rgba(100, 255, 218, 0.15)",
-          background: "rgba(100, 255, 218, 0.05)",
-        }}>
-          <span style={{ color: "#8892b0", fontSize: "12px", display: "block", marginBottom: "12px" }}>
-            {t.image.topPredictions}
-          </span>
-          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            {results.map((r, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                <div style={{ flex: 1 }}>
-                  <div style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    marginBottom: "4px",
-                  }}>
-                    <span style={{
-                      color: i === 0 ? "#64ffda" : "#a8b2d1",
-                      fontSize: "13px",
-                      fontWeight: i === 0 ? 600 : 400,
-                      textTransform: "capitalize",
-                    }}>
-                      {r.label.replace(/_/g, " ")}
-                    </span>
-                    <span style={{ color: "#8892b0", fontSize: "12px", fontFamily: "'Geist Mono', monospace" }}>
-                      {(r.score * 100).toFixed(1)}%
-                    </span>
-                  </div>
-                  <div style={{
-                    height: "4px",
-                    borderRadius: "2px",
-                    background: "rgba(100, 255, 218, 0.1)",
-                    overflow: "hidden",
-                  }}>
-                    <div style={{
-                      height: "100%",
-                      width: `${r.score * 100}%`,
-                      borderRadius: "2px",
-                      background: i === 0
-                        ? "linear-gradient(90deg, #64ffda, #a78bfa)"
-                        : "rgba(100, 255, 218, 0.3)",
-                      transition: "width 0.5s ease",
-                    }} />
-                  </div>
-                </div>
-              </div>
+      {problem && <p className="lab-error" role="alert">{problem}</p>}
+      {matches.length > 0 && (
+        <Result label={s.result}>
+          <ol>
+            {matches.map((match) => (
+              <li key={match.label}>
+                <p className="lab-row"><span lang="en">{match.label.split(',')[0]}</span><span>{percent(match.score)}</span></p>
+                <Bar value={match.score} />
+              </li>
             ))}
-          </div>
-        </div>
+          </ol>
+        </Result>
       )}
     </DemoShell>
   );

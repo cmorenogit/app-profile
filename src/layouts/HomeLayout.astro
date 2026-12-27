@@ -1,6 +1,6 @@
 ---
 /**
- * Shell of the home page. It stays apart from Layout.astro on purpose: no
+ * Shell of the home page and the playground. It stays apart from Layout.astro on purpose: no
  * ClientRouter, chat, Tailwind or global.css, so nothing else restyles the page.
  */
 import '@/styles/home.css';
@@ -9,19 +9,16 @@ import geist500 from '@fontsource/geist-sans/files/geist-sans-latin-500-normal.w
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import Seo from '@/components/Seo.astro';
-import type { HomeContent } from '@/data/home';
 import { getLangFromUrl } from '@/i18n/utils';
-import { homeJsonLd, SITE } from '@/lib/seo';
 
 interface Props {
   title: string;
   description: string;
-  content: HomeContent;
+  jsonLd: object;
 }
 
-const { title, description, content } = Astro.props;
+const { title, description, jsonLd } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
-const url = new URL(Astro.url.pathname, SITE).href;
 ---
 
 <!doctype html>
@@ -32,7 +29,7 @@ const url = new URL(Astro.url.pathname, SITE).href;
     <meta name="theme-color" content="#0a192f" />
     <link rel="preload" href={geist500} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={geist400} as="font" type="font/woff2" crossorigin />
-    <Seo title={title} description={description} jsonLd={homeJsonLd(content, url, lang)} />
+    <Seo title={title} description={description} jsonLd={jsonLd} />
     <noscript>
       <style is:inline>
         .job[hidden] { display: grid !important; }

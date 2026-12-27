@@ -1,0 +1,62 @@
+/* AI Playground. Builds on the tokens, type and buttons of home.css. */
+.lab-nav{display:flex;align-items:center;gap:clamp(14px,3cqw,34px);font-size:clamp(14.5px,3.9cqw,17.5px)}
+.lab-nav a:hover{color:var(--mint)}
+.lab-hero{padding:clamp(36px,8cqw,72px) 0 clamp(42px,9cqw,84px)}
+.lab-hero h1{margin:16px 0 .5em -.025em;font-size:clamp(28px,9.2cqw,84px);line-height:1.02}
+.lab-hero h1 span{white-space:normal}
+.lab-hero p:not(.tag){max-width:36em;text-wrap:pretty}
+.lab{display:grid;gap:0;padding:clamp(24px,6cqw,72px) 0 clamp(44px,9cqw,96px)}
+.lab-pick{flex-direction:column;align-items:flex-start;gap:4px;padding:17px 0;border-bottom:1px solid var(--rule);text-align:start;scroll-margin-top:8px}
+.lab-name{font-size:clamp(20px,5.4cqw,25px);letter-spacing:-.04em;line-height:1.15}
+.lab-about{font-size:16px;font-weight:400;color:var(--text);line-height:1.38}
+.lab-pick:hover .lab-name,.lab-pick[aria-expanded=true] .lab-name{color:var(--sage)}
+.lab-panel{border-radius:13px;margin:18px 0;padding:clamp(20px,5.4cqw,44px);align-self:start}
+.lab-panel h2{margin:12px 0 14px;font-size:clamp(28px,7.6cqw,42px)}
+.lab-panel>p:not(.tag){font-size:clamp(16px,4.2cqw,18.5px);max-width:40em}
+.page .lab-panel .lab-note{margin-top:12px;font-size:16px;color:var(--meta)}
+.lab-body{display:grid;gap:22px;margin-top:26px}
+.lab-body form{display:grid;gap:10px;justify-items:start}
+.lab-body label{font-weight:500}
+.lab-body :is(textarea,input[type=text]){width:100%;border:1px solid #8192a8;border-radius:10px;background:#102641;color:#f9f9f4;padding:13px 15px;font-size:16.5px;line-height:1.42}
+.lab-body textarea{resize:vertical}
+.lab-body ::placeholder{color:#a9bdda;opacity:1}
+.lab-body small{font-size:14.5px;color:var(--meta)}
+.lab-body :is(.pill,.outline):disabled{cursor:not-allowed;color:#a9bdda;background:#1c3350;border-color:transparent}
+.lab-examples{display:flex;flex-wrap:wrap;gap:10px}
+.lab-examples>span{flex-basis:100%;font-weight:500}
+.lab-examples .outline{min-height:44px;padding:9px 17px;border-radius:22px;font-size:15.5px;font-weight:400;text-align:start}
+.lab-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.lab-recording{color:var(--mint);font-variant-numeric:tabular-nums}
+.lab-drop{display:grid;gap:16px;justify-items:start;padding:clamp(18px,4.6cqw,30px);border:1px dashed #8192a8;border-radius:10px}
+.lab-drop.over{border-color:var(--mint);background:#102641}
+.lab-drop img{max-height:300px;width:auto;border-radius:8px}
+.lab-panel audio{width:100%;height:44px}
+.lab-status:not(:empty){margin-top:20px}
+.page .lab-panel .lab-error{color:#ffb4a8;font-size:16px}
+.lab-progress{display:grid;gap:6px;margin-top:10px;font-size:14.5px;color:var(--meta);font-variant-numeric:tabular-nums}
+.lab-progress progress{appearance:none;width:100%;height:6px;border:0;border-radius:3px;overflow:hidden;background:var(--slate)}
+.lab-progress ::-webkit-progress-bar{background:var(--slate)}
+.lab-progress ::-webkit-progress-value{background:var(--mint)}
+.lab-progress ::-moz-progress-bar{background:var(--mint)}
+.lab-result{padding-top:20px;border-top:1px solid var(--rule)}
+.lab-result ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:18px}
+.page .lab-result p:not(.tag){font-size:16.5px}
+.page .lab-result .lab-answer{margin:8px 0 14px;font-size:clamp(26px,7cqw,36px);line-height:1.15;letter-spacing:-.04em;font-weight:500;color:var(--mint)}
+.page .lab-result .lab-answer.small{font-size:clamp(18px,4.8cqw,21px);line-height:1.4;letter-spacing:-.018em;font-weight:400;color:#f9f9f4}
+.lab-row{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
+.lab-bar{display:block;height:5px;margin-top:6px;border-radius:3px;background:var(--slate);overflow:hidden}
+.lab-bar>span{display:block;height:100%;border-radius:3px;background:var(--mint)}
+.lab-vector-label{margin:24px 0 8px}
+.lab-vector{display:flex;gap:3px;height:22px}
+.lab-vector span{flex:1;border-radius:2px;background:var(--mint)}
+.lab-vector .negative{background:#ffb4a8}
+.sign a.brand{min-height:44px}
+@container sitio (max-width:420px){
+ .lab-nav a:first-child span{position:absolute;clip-path:inset(50%)}
+ .lab-nav a{min-width:44px}
+}
+@container sitio (min-width:940px){
+ .lab{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);column-gap:clamp(36px,5cqw,76px);grid-template-rows:repeat(5,auto) minmax(0,1fr)}
+ .lab-pick{grid-column:1}
+ .lab-panel{grid-column:2;grid-row:1/-1;margin:0;min-height:560px}
+}

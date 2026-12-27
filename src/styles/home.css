@@ -1,5 +1,5 @@
 /*
- * Home page only. Loaded by HomeLayout, isolated from global.css and Tailwind.
+ * Home page and playground. Loaded by HomeLayout, isolated from global.css and Tailwind.
  * `sitio` sizes the page and `ventana` the dialogs: breakpoints are container queries.
  */
 @font-face{font-family:Geist;font-weight:400;font-style:normal;font-display:swap;src:url('@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2') format('woff2')}

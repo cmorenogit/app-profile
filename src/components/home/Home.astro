@@ -3,6 +3,7 @@ import { getHomeContent } from '@/data/home';
 import { galleryShots, studioImages } from '@/data/home/media';
 import { getLocalizedPath, type Lang } from '@/i18n/utils';
 import HomeLayout from '@/layouts/HomeLayout.astro';
+import { homeJsonLd, SITE } from '@/lib/seo';
 import Agents from './Agents.astro';
 import Contact from './Contact.astro';
 import Hero from './Hero.astro';
@@ -56,7 +57,11 @@ const data = {
 };
 ---
 
-<HomeLayout title={t.meta.title} description={t.meta.description} content={t}>
+<HomeLayout
+  title={t.meta.title}
+  description={t.meta.description}
+  jsonLd={homeJsonLd(t, new URL(Astro.url.pathname, SITE).href, lang)}
+>
   <a class="skip" href="#contenido">{t.a11y.skip}</a>
   <div class="portfolio" id="portada">
     <Hero t={t} {...languageSwitch} />

@@ -1,395 +1,188 @@
 import type { Lang } from './utils';
 
 /**
- * Structured translations for the interactive AI Playground.
- *
- * Kept separate from `ui.ts` (which holds flat `t()`-style chrome strings) because
- * the React demos need a nested, typed object they can receive as a single prop —
- * the same pattern as `Navigation.tsx`'s `labels` prop, scaled to the demo tree.
- *
- * The `.astro` page picks the object by lang and passes it to `<PlaygroundApp t={...} />`,
- * which forwards the relevant slice to each demo. React never reads Astro i18n hooks.
- *
- * Technical terms and proper nouns are intentionally NOT translated (RAG, WebGPU,
- * Whisper, DistilBERT, model ids, etc.).
+ * Copy of the AI Playground. The page passes one object to `<PlaygroundApp t={...} />`.
+ * Model names and technical terms stay in English in both languages.
  */
-
-export interface PlaygroundStrings {
-  // Device badges (PlaygroundApp)
-  device: {
-    webgpu: string;
-    wasm: string;
-    webgpuSuffix: string;
-    mobileAll: string;
-    mobileOptimized: string;
-    mobileLimited: string;
-  };
-  // Demo cards (PlaygroundApp)
-  demos: {
-    sentiment: { title: string; shortTitle: string; description: string };
-    summary: { title: string; shortTitle: string; description: string };
-    image: { title: string; shortTitle: string; description: string };
-    rag: { title: string; shortTitle: string; description: string };
-    whisper: { title: string; shortTitle: string; description: string };
-  };
-  // DemoShell chrome
-  shell: {
-    howItWorks: string;
-    modelLabel: string;
-    downloading: string; // "Downloading model..."
-    loadingDefault: string;
-    fallbackPrefix: string; // "Showing pre-computed results — "
-    fallbackDefaultReason: string;
-    fallbackHint: string;
-  };
-  // Per-demo strings
-  sentiment: {
-    howItWorks: string;
-    fallbackReason: string;
-    tryExample: string;
-    placeholder: string;
-    analyzing: string;
-    analyze: string;
-    result: string;
-    confidence: string;
-    labels: { positive: string; negative: string; neutral: string };
-  };
-  summary: {
-    howItWorks: string;
-    loadingText: string;
-    fallbackReason: string;
-    tryExample: string;
-    placeholder: string;
-    words: string; // "words"
-    needAtLeast: string; // "— need at least 15"
-    summarizing: string;
-    summarize: string;
-    summary: string;
-    couldNotGenerate: string;
-    errorGenerating: string;
-  };
-  image: {
-    howItWorks: string;
-    fallbackReason: string;
-    mustBeUnder: string; // alert
-    takePhoto: string;
-    chooseGallery: string;
-    fileHint: string; // "JPG, PNG, WebP — max 10MB"
-    dropPrompt: string;
-    classifying: string;
-    topPredictions: string;
-  };
-  rag: {
-    howItWorks: string;
-    loadingText: string;
-    fallbackReason: string;
-    tryQuery: string;
-    placeholder: string;
-    searching: string;
-    search: string;
-    computing: string;
-    embeddingPreview: string; // "Query embedding (first 20 of 384 dimensions):"
-    topChunks: string;
-    queryPrefix: string; // "Query: "
-    similarity: string; // "similarity:"
-  };
-  whisper: {
-    howItWorks: string;
-    howItWorksIOS: string;
-    fallbackReasonIOS: string;
-    loadingText: string;
-    exampleLabel: string; // "Example: "
-    tryExample: string; // "Try example: JFK speech clip"
-    record: string;
-    stopRecording: string;
-    recordingMobile: (s: number) => string;
-    recordingDesktop: string;
-    transcribing: string;
-    transcript: string;
-    noSpeech: string;
-    errorTranscribing: string;
-    couldNotTranscribe: string;
-    errorTranscribingShort: string;
-    errors: {
-      interrupted: string;
-      micDenied: string;
-      micNotFound: string;
-      micGeneric: string;
-      noAudio: string;
-    };
-  };
-}
-
-const en: PlaygroundStrings = {
-  device: {
-    webgpu: '⚡ WebGPU accelerated',
-    wasm: '🔧 Running on WASM (CPU)',
-    webgpuSuffix: '— GPU-powered inference',
-    mobileAll: '📱 all demos',
-    mobileOptimized: '📱 optimized for mobile',
-    mobileLimited: '📱 limited demos',
+const en = {
+  hero: {
+    tag: 'On-device AI',
+    title: ['Try AI models', 'in your browser.'],
+    intro:
+      'Pick a demo and try it with your own text, photo or voice. The model runs on your device, so what you enter isn’t sent to a server.',
+    back: 'Back to home',
+    top: 'Back to top',
+    skip: 'Skip to the demos',
+    switchLabel: 'ES · Ver esta página en español',
   },
+  list: 'Demos',
   demos: {
-    sentiment: {
-      title: 'Sentiment Analysis',
-      shortTitle: 'Sentiment',
-      description: 'Detects if a text is positive, negative, or neutral',
-    },
-    summary: {
-      title: 'Text Summary',
-      shortTitle: 'Summary',
-      description: 'Condenses a paragraph into a short summary',
-    },
-    image: {
-      title: 'Image Classification',
-      shortTitle: 'Image',
-      description: "Identifies what's in a photo",
-    },
-    rag: {
-      title: 'RAG Explorer',
-      shortTitle: 'RAG',
-      description: 'Semantic search with embeddings and cosine similarity',
-    },
-    whisper: {
-      title: 'Speech-to-Text',
-      shortTitle: 'Speech',
-      description: 'Transcribe audio from your microphone with Whisper',
-    },
+    sentiment: { title: 'Sentiment analysis', description: 'Tells whether a text sounds positive or negative.' },
+    summary: { title: 'Text summary', description: 'Turns a long paragraph into a few sentences.' },
+    image: { title: 'Image classification', description: 'Identifies what’s in a photo.' },
+    rag: { title: 'Search by meaning', description: 'Finds the closest answer, even if the words don’t match.' },
+    whisper: { title: 'Speech to text', description: 'Transcribes your voice or a sample recording.' },
   },
   shell: {
-    howItWorks: 'How it works:',
-    modelLabel: 'Model:',
-    downloading: 'Downloading model...',
-    loadingDefault: 'Loading model... (first time takes ~10s)',
-    fallbackPrefix: 'Showing pre-computed results — ',
-    fallbackDefaultReason:
-      'this model requires more memory than your device can provide',
-    fallbackHint: 'Try on a desktop device for the full interactive experience.',
+    model: 'Model',
+    english: '',
+    size: (mb: number) => `${mb} MB download`,
+    downloading: 'Downloading the model…',
+    preparing: 'Preparing the model…',
+    example: 'Try an example',
+    loadError: 'The model couldn’t load. Check your connection and try again.',
+    runError: 'Something went wrong. Try again.',
+    fallback: 'This device doesn’t have enough memory for this model. Here’s a saved result instead.',
   },
   sentiment: {
-    howItWorks:
-      'A DistilBERT model analyzes your text and classifies its emotional tone as positive, negative, or neutral. Everything runs in your browser via WebAssembly.',
-    fallbackReason: 'This model (67MB) is too large for your device',
-    tryExample: 'Try an example:',
-    placeholder: 'Type or paste any text to analyze...',
-    analyzing: 'Analyzing...',
-    analyze: 'Analyze Sentiment',
-    result: 'Result',
+    how: 'DistilBERT reads the text and estimates whether its tone is positive or negative, and how confident it is.',
+    label: 'Text to analyze',
+    placeholder: 'Write or paste a text in English',
+    run: 'Analyze',
+    running: 'Analyzing…',
+    result: 'Tone',
     confidence: 'Confidence',
-    labels: { positive: 'Positive', negative: 'Negative', neutral: 'Neutral' },
+    labels: { POSITIVE: 'Positive', NEGATIVE: 'Negative' } as Record<string, string>,
   },
   summary: {
-    howItWorks:
-      'A DistilBART model reads your text and generates a concise summary capturing the key points. Requires at least 15 words of input. Runs entirely in your browser.',
-    loadingText: 'Loading summarization model... (first time takes ~15s)',
-    fallbackReason: 'This model (305MB) is too large for your device',
-    tryExample: 'Try example: AI impact on software development',
-    placeholder: 'Paste a paragraph (at least 15 words) to summarize...',
-    words: 'words',
-    needAtLeast: '— need at least 15',
-    summarizing: 'Summarizing...',
-    summarize: 'Summarize',
-    summary: 'Summary',
-    couldNotGenerate: 'Could not generate summary.',
-    errorGenerating: 'Error generating summary. Try a longer text.',
+    how: 'DistilBART reads the paragraph and writes a shorter version with the main points.',
+    label: 'Text to summarize',
+    placeholder: 'Paste a paragraph in English (at least 15 words)',
+    words: (n: number) => `${n} words`,
+    needMore: ' · at least 15 needed',
+    sample: 'The impact of AI on software',
+    run: 'Summarize',
+    running: 'Summarizing…',
+    result: 'Summary',
   },
   image: {
-    howItWorks:
-      'A Vision Transformer (ViT) model analyzes your image and identifies what it contains, with confidence scores for the top 5 predictions. Runs entirely in your browser.',
-    fallbackReason: 'This model (88MB) is too large for your device',
-    mustBeUnder: 'Image must be under 10MB',
-    takePhoto: 'Take Photo',
-    chooseGallery: 'Choose from Gallery',
-    fileHint: 'JPG, PNG, WebP — max 10MB',
-    dropPrompt: 'Drop an image here or click to upload',
-    classifying: 'Classifying image...',
-    topPredictions: 'Top predictions',
+    how: 'A Vision Transformer compares your photo with 1,000 categories and shows the five closest ones, named in English.',
+    tooBig: 'The image must be under 10 MB.',
+    notImage: 'Choose a JPG, PNG or WebP image.',
+    camera: 'Take a photo',
+    choose: 'Choose an image',
+    drop: 'You can also drop an image here.',
+    hint: 'JPG, PNG or WebP, up to 10 MB',
+    preview: 'The image you chose',
+    running: 'Classifying the image…',
+    result: 'Closest categories',
   },
   rag: {
-    howItWorks:
-      'Your query is converted to a vector embedding, then compared against pre-embedded portfolio chunks using cosine similarity. The most relevant chunks surface as results. Everything runs in your browser — no server involved.',
-    loadingText:
-      'Loading embedding model + indexing portfolio... (first time takes ~10s)',
-    fallbackReason: 'This model (23MB) is too large for your device',
-    tryQuery: 'Try a query:',
-    placeholder: "Ask anything about Cesar's portfolio...",
-    searching: 'Searching...',
-    search: 'Search',
-    computing: 'Computing embeddings and searching...',
-    embeddingPreview: 'Query embedding (first 20 of 384 dimensions):',
-    topChunks: 'Top matching chunks (by cosine similarity)',
-    queryPrefix: 'Query: ',
-    similarity: 'similarity:',
+    how: 'The model turns your question and my project notes into numbers that represent their meaning, then shows the notes closest to your question. This is the search step in a RAG system.',
+    label: 'Question about my work',
+    placeholder: 'Ask about my work, in English',
+    run: 'Search',
+    running: 'Searching…',
+    vector: 'Your question as numbers (first 20 of 384)',
+    result: 'Closest notes',
+    similarity: 'similarity',
   },
   whisper: {
-    howItWorks:
-      "OpenAI's Whisper model runs entirely in your browser. Record from your microphone or try an example — audio is transcribed locally without sending data to any server.",
-    howItWorksIOS:
-      "OpenAI's Whisper model runs entirely in your browser. On iOS, we show a pre-computed example due to Safari memory limitations with autoregressive models.",
-    fallbackReasonIOS:
-      "Whisper's autoregressive decoder exceeds iOS Safari memory limits",
-    loadingText: 'Loading Whisper model... (first time takes ~15s, ~40MB download)',
-    exampleLabel: 'Example:',
-    tryExample: 'Try example: JFK speech clip',
-    record: 'Record',
-    stopRecording: 'Stop Recording',
-    recordingMobile: (s) => `Recording... ${s}s / 30s`,
-    recordingDesktop: 'Recording... (click Stop when done)',
-    transcribing: 'Transcribing audio...',
-    transcript: 'Transcript',
-    noSpeech:
-      'No speech detected. Try speaking louder or closer to the microphone.',
-    errorTranscribing: 'Error transcribing audio. Try again with a clearer recording.',
-    couldNotTranscribe: 'Could not transcribe audio.',
-    errorTranscribingShort: 'Error transcribing. Try again.',
-    errors: {
-      interrupted: 'Audio interrupted. Recording stopped — processing available audio.',
-      micDenied:
-        'Microphone access denied. Please allow microphone permissions and try again.',
-      micNotFound: 'No microphone found. Please connect a microphone.',
-      micGeneric:
-        'Could not access microphone. Please check your browser permissions.',
-      noAudio: 'No audio recorded. Try holding the Record button longer.',
-    },
+    how: 'Whisper listens to the recording and writes down what it hears. The audio stays on your device.',
+    ios: 'Whisper needs more memory than Safari allows on iPhone and iPad. Here’s a saved result instead.',
+    sample: 'JFK speech, 1961',
+    record: 'Record my voice',
+    stop: 'Stop recording',
+    recording: (s: number) => `Recording · ${s} of 30 s`,
+    running: 'Transcribing…',
+    result: 'Transcript',
+    audio: 'Recording',
+    noSpeech: 'I couldn’t hear any speech. Try again closer to the microphone.',
+    micDenied: 'Allow access to the microphone in your browser and try again.',
+    micMissing: 'No microphone found.',
+    micError: 'The microphone couldn’t start. Check your browser permissions.',
   },
 };
 
+export type PlaygroundStrings = typeof en;
+
 const es: PlaygroundStrings = {
-  device: {
-    webgpu: '⚡ Acelerado con WebGPU',
-    wasm: '🔧 Ejecutándose en WASM (CPU)',
-    webgpuSuffix: '— inferencia con GPU',
-    mobileAll: '📱 todos los demos',
-    mobileOptimized: '📱 optimizado para móvil',
-    mobileLimited: '📱 demos limitados',
+  hero: {
+    tag: 'IA en tu dispositivo',
+    title: ['Prueba modelos de IA', 'en tu navegador.'],
+    intro:
+      'Elige una demo y pruébala con tu texto, tu foto o tu voz. El modelo funciona en tu dispositivo, así que lo que ingresas no se envía a un servidor.',
+    back: 'Volver al inicio',
+    top: 'Volver arriba',
+    skip: 'Saltar a las demos',
+    switchLabel: 'EN · View this page in English',
   },
+  list: 'Demos',
   demos: {
-    sentiment: {
-      title: 'Análisis de sentimiento',
-      shortTitle: 'Sentimiento',
-      description: 'Detecta si un texto es positivo, negativo o neutral',
-    },
-    summary: {
-      title: 'Resumen de texto',
-      shortTitle: 'Resumen',
-      description: 'Condensa un párrafo en un resumen breve',
-    },
-    image: {
-      title: 'Clasificación de imágenes',
-      shortTitle: 'Imagen',
-      description: 'Identifica qué hay en una foto',
-    },
-    rag: {
-      title: 'RAG Explorer',
-      shortTitle: 'RAG',
-      description: 'Búsqueda semántica con embeddings y similitud de coseno',
-    },
-    whisper: {
-      title: 'Voz a texto',
-      shortTitle: 'Voz',
-      description: 'Transcribe audio desde tu micrófono con Whisper',
-    },
+    sentiment: { title: 'Análisis de sentimiento', description: 'Indica si un texto suena positivo o negativo.' },
+    summary: { title: 'Resumen de texto', description: 'Convierte un párrafo largo en pocas frases.' },
+    image: { title: 'Clasificación de imágenes', description: 'Identifica qué hay en una foto.' },
+    rag: { title: 'Búsqueda por significado', description: 'Encuentra la respuesta más cercana, aunque las palabras no coincidan.' },
+    whisper: { title: 'Voz a texto', description: 'Transcribe tu voz o una grabación de ejemplo.' },
   },
   shell: {
-    howItWorks: 'Cómo funciona:',
-    modelLabel: 'Modelo:',
-    downloading: 'Descargando modelo...',
-    loadingDefault: 'Cargando modelo... (la primera vez tarda ~10s)',
-    fallbackPrefix: 'Mostrando resultados precalculados — ',
-    fallbackDefaultReason:
-      'este modelo requiere más memoria de la que tu dispositivo puede ofrecer',
-    fallbackHint:
-      'Pruébalo en una computadora de escritorio para la experiencia interactiva completa.',
+    model: 'Modelo',
+    english: 'Este modelo solo entiende inglés, por eso los ejemplos están en ese idioma.',
+    size: (mb) => `Descarga de ${mb} MB`,
+    downloading: 'Descargando el modelo…',
+    preparing: 'Preparando el modelo…',
+    example: 'Prueba un ejemplo',
+    loadError: 'No se pudo cargar el modelo. Revisa tu conexión e inténtalo de nuevo.',
+    runError: 'Algo salió mal. Inténtalo de nuevo.',
+    fallback: 'Este dispositivo no tiene memoria suficiente para el modelo. Te muestro un resultado guardado.',
   },
   sentiment: {
-    howItWorks:
-      'Un modelo DistilBERT analiza tu texto y clasifica su tono emocional como positivo, negativo o neutral. Todo se ejecuta en tu navegador con WebAssembly.',
-    fallbackReason: 'Este modelo (67MB) es demasiado grande para tu dispositivo',
-    tryExample: 'Prueba un ejemplo:',
-    placeholder: 'Escribe o pega cualquier texto para analizar...',
-    analyzing: 'Analizando...',
-    analyze: 'Analizar sentimiento',
-    result: 'Resultado',
+    how: 'DistilBERT lee el texto y calcula si su tono es positivo o negativo, y con qué confianza.',
+    label: 'Texto para analizar',
+    placeholder: 'Escribe o pega un texto en inglés',
+    run: 'Analizar',
+    running: 'Analizando…',
+    result: 'Tono',
     confidence: 'Confianza',
-    labels: { positive: 'Positivo', negative: 'Negativo', neutral: 'Neutral' },
+    labels: { POSITIVE: 'Positivo', NEGATIVE: 'Negativo' },
   },
   summary: {
-    howItWorks:
-      'Un modelo DistilBART lee tu texto y genera un resumen conciso con los puntos clave. Requiere al menos 15 palabras. Se ejecuta por completo en tu navegador.',
-    loadingText: 'Cargando modelo de resumen... (la primera vez tarda ~15s)',
-    fallbackReason: 'Este modelo (305MB) es demasiado grande para tu dispositivo',
-    tryExample: 'Prueba un ejemplo: el impacto de la IA en el desarrollo de software',
-    placeholder: 'Pega un párrafo (al menos 15 palabras) para resumir...',
-    words: 'palabras',
-    needAtLeast: '— se necesitan al menos 15',
-    summarizing: 'Resumiendo...',
-    summarize: 'Resumir',
-    summary: 'Resumen',
-    couldNotGenerate: 'No se pudo generar el resumen.',
-    errorGenerating: 'Error al generar el resumen. Prueba con un texto más largo.',
+    how: 'DistilBART lee el párrafo y escribe una versión más corta con las ideas principales.',
+    label: 'Texto para resumir',
+    placeholder: 'Pega un párrafo en inglés (mínimo 15 palabras)',
+    words: (n) => `${n} palabras`,
+    needMore: ' · se necesitan al menos 15',
+    sample: 'El impacto de la IA en el software',
+    run: 'Resumir',
+    running: 'Resumiendo…',
+    result: 'Resumen',
   },
   image: {
-    howItWorks:
-      'Un modelo Vision Transformer (ViT) analiza tu imagen e identifica qué contiene, con puntajes de confianza para las 5 predicciones principales. Se ejecuta por completo en tu navegador.',
-    fallbackReason: 'Este modelo (88MB) es demasiado grande para tu dispositivo',
-    mustBeUnder: 'La imagen debe pesar menos de 10MB',
-    takePhoto: 'Tomar foto',
-    chooseGallery: 'Elegir de la galería',
-    fileHint: 'JPG, PNG, WebP — máx. 10MB',
-    dropPrompt: 'Arrastra una imagen aquí o haz clic para subir',
-    classifying: 'Clasificando imagen...',
-    topPredictions: 'Predicciones principales',
+    how: 'Un Vision Transformer compara tu foto con 1.000 categorías y muestra las cinco más cercanas, con su nombre en inglés.',
+    tooBig: 'La imagen debe pesar menos de 10 MB.',
+    notImage: 'Elige una imagen JPG, PNG o WebP.',
+    camera: 'Tomar una foto',
+    choose: 'Elegir una imagen',
+    drop: 'También puedes arrastrar una imagen aquí.',
+    hint: 'JPG, PNG o WebP, hasta 10 MB',
+    preview: 'La imagen que elegiste',
+    running: 'Clasificando la imagen…',
+    result: 'Categorías más cercanas',
   },
   rag: {
-    howItWorks:
-      'Tu consulta se convierte en un vector embedding y luego se compara con fragmentos del portafolio ya embebidos usando similitud de coseno. Los fragmentos más relevantes aparecen como resultados. Todo se ejecuta en tu navegador, sin servidor.',
-    loadingText:
-      'Cargando modelo de embeddings e indexando el portafolio... (la primera vez tarda ~10s)',
-    fallbackReason: 'Este modelo (23MB) es demasiado grande para tu dispositivo',
-    tryQuery: 'Prueba una consulta:',
-    placeholder: 'Pregunta lo que quieras sobre el portafolio de Cesar...',
-    searching: 'Buscando...',
-    search: 'Buscar',
-    computing: 'Calculando embeddings y buscando...',
-    embeddingPreview: 'Embedding de la consulta (primeras 20 de 384 dimensiones):',
-    topChunks: 'Fragmentos más relevantes (por similitud de coseno)',
-    queryPrefix: 'Consulta: ',
-    similarity: 'similitud:',
+    how: 'El modelo convierte tu pregunta y las notas de mis proyectos en números que representan su significado, y muestra las notas más cercanas a tu pregunta. Es el paso de búsqueda de un sistema RAG.',
+    label: 'Pregunta sobre mi trabajo',
+    placeholder: 'Pregunta sobre mi trabajo, en inglés',
+    run: 'Buscar',
+    running: 'Buscando…',
+    vector: 'Tu pregunta en números (primeros 20 de 384)',
+    result: 'Notas más cercanas',
+    similarity: 'similitud',
   },
   whisper: {
-    howItWorks:
-      'El modelo Whisper de OpenAI se ejecuta por completo en tu navegador. Graba desde tu micrófono o prueba un ejemplo: el audio se transcribe localmente, sin enviar datos a ningún servidor.',
-    howItWorksIOS:
-      'El modelo Whisper de OpenAI se ejecuta por completo en tu navegador. En iOS mostramos un ejemplo precalculado por las limitaciones de memoria de Safari con modelos autorregresivos.',
-    fallbackReasonIOS:
-      'El decodificador autorregresivo de Whisper supera los límites de memoria de Safari en iOS',
-    loadingText:
-      'Cargando modelo Whisper... (la primera vez tarda ~15s, descarga de ~40MB)',
-    exampleLabel: 'Ejemplo:',
-    tryExample: 'Prueba un ejemplo: fragmento de un discurso de JFK',
-    record: 'Grabar',
-    stopRecording: 'Detener grabación',
-    recordingMobile: (s) => `Grabando... ${s}s / 30s`,
-    recordingDesktop: 'Grabando... (haz clic en Detener cuando termines)',
-    transcribing: 'Transcribiendo audio...',
-    transcript: 'Transcripción',
-    noSpeech:
-      'No se detectó voz. Intenta hablar más fuerte o más cerca del micrófono.',
-    errorTranscribing:
-      'Error al transcribir el audio. Inténtalo de nuevo con una grabación más clara.',
-    couldNotTranscribe: 'No se pudo transcribir el audio.',
-    errorTranscribingShort: 'Error al transcribir. Inténtalo de nuevo.',
-    errors: {
-      interrupted:
-        'Audio interrumpido. La grabación se detuvo; procesando el audio disponible.',
-      micDenied:
-        'Acceso al micrófono denegado. Permite el acceso al micrófono e inténtalo de nuevo.',
-      micNotFound: 'No se encontró un micrófono. Conecta un micrófono.',
-      micGeneric:
-        'No se pudo acceder al micrófono. Revisa los permisos de tu navegador.',
-      noAudio:
-        'No se grabó audio. Intenta mantener presionado el botón Grabar por más tiempo.',
-    },
+    how: 'Whisper escucha la grabación y escribe lo que oye. El audio se queda en tu dispositivo.',
+    ios: 'Whisper necesita más memoria de la que Safari permite en iPhone y iPad. Te muestro un resultado guardado.',
+    sample: 'Discurso de JFK, 1961',
+    record: 'Grabar mi voz',
+    stop: 'Detener la grabación',
+    recording: (s) => `Grabando · ${s} de 30 s`,
+    running: 'Transcribiendo…',
+    result: 'Transcripción',
+    audio: 'Grabación',
+    noSpeech: 'No se oye ninguna voz. Inténtalo más cerca del micrófono.',
+    micDenied: 'Permite el uso del micrófono en tu navegador e inténtalo de nuevo.',
+    micMissing: 'No se encontró un micrófono.',
+    micError: 'No se pudo iniciar el micrófono. Revisa los permisos del navegador.',
   },
 };
 

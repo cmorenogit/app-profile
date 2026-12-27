@@ -1,169 +1,87 @@
-import { type ReactNode } from "react";
-import { playgroundStrings, type PlaygroundStrings } from "../../i18n/playground";
+import type { ReactNode } from 'react';
+import type { Demo } from '../../data/playground';
+import type { PlaygroundStrings } from '../../i18n/playground';
+import type { DemoState } from './useDemo';
 
-interface DemoShellProps {
-  title: string;
-  howItWorks: string;
-  modelName: string;
-  children: ReactNode;
-  isLoading: boolean;
-  loadingText?: string;
-  device?: "webgpu" | "wasm";
-  progress?: number;
-  loadedBytes?: number;
-  totalBytes?: number;
-  modelSizeMB?: number;
-  isFallback?: boolean;
-  fallbackReason?: string;
-  t?: PlaygroundStrings["shell"];
+export interface DemoProps {
+  demo: Demo;
+  t: PlaygroundStrings;
 }
 
-export function DemoShell({ title, howItWorks, modelName, children, isLoading, loadingText, device, progress, loadedBytes, totalBytes, modelSizeMB, isFallback, fallbackReason, t = playgroundStrings.en.shell }: DemoShellProps) {
-  const formatMB = (bytes: number) => (bytes / 1024 / 1024).toFixed(1);
+interface ShellProps extends DemoProps {
+  state: DemoState;
+  how: string;
+  running: string;
+  /** Replaces the demo when the device cannot run it. */
+  fallback?: { reason: string; result: ReactNode } | null;
+  children: ReactNode;
+}
+
+const mb = (bytes: number) => (bytes / 1e6).toFixed(0);
+
+export function DemoShell({ demo, t, state, how, running, fallback, children }: ShellProps) {
+  const { phase, bytes } = state;
+  const { shell } = t;
+  const label = { downloading: shell.downloading, preparing: shell.preparing, running }[phase as string];
   return (
-    <div>
-      <div style={{ marginBottom: "20px" }}>
-        <h3 style={{ color: "#e6f1ff", fontSize: "18px", fontWeight: 600, marginBottom: "8px" }}>
-          {title}
-        </h3>
-        <p style={{ color: "#8892b0", fontSize: "13px", lineHeight: 1.5, margin: "0 0 8px 0" }}>
-          <strong style={{ color: "#a8b2d1" }}>{t.howItWorks}</strong> {howItWorks}
-        </p>
-        <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-          <span style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            padding: "3px 10px",
-            borderRadius: "6px",
-            background: "rgba(167, 139, 250, 0.1)",
-            border: "1px solid rgba(167, 139, 250, 0.15)",
-            fontSize: "11px",
-            color: "#a78bfa",
-            fontFamily: "'Geist Mono', monospace",
-            flexShrink: 0,
-            whiteSpace: "nowrap",
-          }}>
-            {t.modelLabel} {modelName}
-          </span>
-          {device && (
-            <span style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "4px",
-              padding: "3px 10px",
-              borderRadius: "6px",
-              background: device === "webgpu" ? "rgba(100, 255, 218, 0.1)" : "rgba(136, 146, 176, 0.1)",
-              border: `1px solid ${device === "webgpu" ? "rgba(100, 255, 218, 0.2)" : "rgba(136, 146, 176, 0.15)"}`,
-              fontSize: "11px",
-              color: device === "webgpu" ? "#64ffda" : "#8892b0",
-              fontFamily: "'Geist Mono', monospace",
-              flexShrink: 0,
-              whiteSpace: "nowrap",
-            }}>
-              {device === "webgpu" ? "⚡ WebGPU" : "🔧 WASM"}
-            </span>
-          )}
-          {modelSizeMB != null && (
-            <span style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "4px",
-              padding: "3px 10px",
-              borderRadius: "6px",
-              background: "rgba(136, 146, 176, 0.1)",
-              border: "1px solid rgba(136, 146, 176, 0.15)",
-              fontSize: "11px",
-              color: "#8892b0",
-              fontFamily: "'Geist Mono', monospace",
-              flexShrink: 0,
-              whiteSpace: "nowrap",
-            }}>
-              ~{modelSizeMB} MB
-            </span>
-          )}
-        </div>
+    <>
+      <p className="tag">
+        {shell.model} {demo.name} · {shell.size(demo.sizeMB)}
+      </p>
+      <h2>{t.demos[demo.id].title}</h2>
+      <p>{how}</p>
+      {demo.english && shell.english && <p className="lab-note">{shell.english}</p>}
+      {fallback ? (
+        <>
+          <p className="lab-note">{fallback.reason}</p>
+          {fallback.result}
+        </>
+      ) : (
+        <div className="lab-body">{children}</div>
+      )}
+      <div className="lab-status" role="status">
+        {label && <p>{label}</p>}
+        {phase === 'loadError' && <p className="lab-error">{shell.loadError}</p>}
+        {phase === 'runError' && <p className="lab-error">{shell.runError}</p>}
       </div>
-
-      {isLoading && (
-        <div style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "10px",
-          padding: "16px",
-          borderRadius: "8px",
-          background: "rgba(100, 255, 218, 0.03)",
-          border: "1px solid rgba(100, 255, 218, 0.08)",
-          marginBottom: "16px",
-          boxSizing: "border-box",
-          overflow: "hidden",
-        }}>
-          {progress != null && progress > 0 ? (
-            <>
-              <div style={{
-                width: "100%",
-                height: "6px",
-                borderRadius: "3px",
-                background: "rgba(100, 255, 218, 0.1)",
-                overflow: "hidden",
-              }}>
-                <div style={{
-                  width: `${Math.min(progress, 100)}%`,
-                  height: "100%",
-                  borderRadius: "3px",
-                  background: "#64ffda",
-                  transition: "width 0.3s ease",
-                }} />
-              </div>
-              <span style={{ color: "#a8b2d1", fontSize: "13px", textAlign: "center" }}>
-                {t.downloading} {loadedBytes != null ? formatMB(loadedBytes) : "0.0"} / {totalBytes != null ? formatMB(totalBytes) : "?"} MB
-              </span>
-            </>
-          ) : (
-            <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-              <div style={{
-                width: "20px",
-                height: "20px",
-                flexShrink: 0,
-                border: "2px solid rgba(100, 255, 218, 0.15)",
-                borderTop: "2px solid #64ffda",
-                borderRadius: "50%",
-                animation: "spin 0.8s linear infinite",
-              }} />
-              <span style={{ color: "#a8b2d1", fontSize: "13px" }}>
-                {loadingText || t.loadingDefault}
-              </span>
-              <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
-            </div>
-          )}
+      {phase === 'downloading' && (
+        <div className="lab-progress">
+          <progress aria-label={shell.downloading} max={bytes.total || 1} value={bytes.loaded} />
+          {bytes.total > 0 && <span aria-hidden="true">{mb(bytes.loaded)} / {mb(bytes.total)} MB</span>}
         </div>
       )}
+    </>
+  );
+}
 
-      {isFallback && (
-        <div style={{
-          background: "rgba(167, 139, 250, 0.08)",
-          border: "1px solid rgba(167, 139, 250, 0.15)",
-          borderRadius: "10px",
-          padding: "16px",
-          marginBottom: "16px",
-          fontSize: "13px",
-          lineHeight: 1.5,
-        }}>
-          <div style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
-            <span style={{ flexShrink: 0 }}>ℹ️</span>
-            <div>
-              <p style={{ color: "#a8b2d1", margin: 0 }}>
-                {t.fallbackPrefix}{fallbackReason || t.fallbackDefaultReason}.
-              </p>
-              <p style={{ color: "#8892b0", margin: "6px 0 0 0" }}>
-                {t.fallbackHint}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+export function Examples({ label, items, disabled, onPick }: { label: string; items: string[]; disabled: boolean; onPick: (index: number) => void }) {
+  return (
+    <div className="lab-examples" role="group" aria-label={label}>
+      <span>{label}</span>
+      {items.map((item, i) => (
+        <button key={item} type="button" className="outline" disabled={disabled} onClick={() => onPick(i)}>
+          {item}
+        </button>
+      ))}
+    </div>
+  );
+}
 
+export function Result({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="lab-result" role="status">
+      <p className="tag">{label}</p>
       {children}
     </div>
   );
 }
+
+export function Bar({ value }: { value: number }) {
+  return (
+    <span className="lab-bar" aria-hidden="true">
+      <span style={{ width: `${Math.max(0, value) * 100}%` }} />
+    </span>
+  );
+}
+
+export const percent = (value: number) => `${(value * 100).toFixed(1)} %`;
