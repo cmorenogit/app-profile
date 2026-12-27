@@ -41,8 +41,8 @@
 .lab-result{padding-top:20px;border-top:1px solid var(--rule)}
 .lab-result ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:18px}
 .page .lab-result p:not(.tag){font-size:16.5px}
-.page .lab-result .lab-answer{margin:8px 0 14px;font-size:clamp(26px,7cqw,36px);line-height:1.15;letter-spacing:-.04em;font-weight:500;color:var(--mint)}
-.page .lab-result .lab-answer.small{font-size:clamp(18px,4.8cqw,21px);line-height:1.4;letter-spacing:-.018em;font-weight:400;color:#f9f9f4}
+.page .lab-result p.lab-answer{margin:8px 0 14px;font-size:clamp(26px,7cqw,36px);line-height:1.15;letter-spacing:-.04em;font-weight:500;color:var(--mint)}
+.page .lab-result p.lab-answer.small{font-size:clamp(18px,4.8cqw,21px);line-height:1.4;letter-spacing:-.018em;font-weight:400;color:#f9f9f4}
 .lab-row{display:flex;justify-content:space-between;gap:14px;font-variant-numeric:tabular-nums}
 .lab-bar{display:block;height:5px;margin-top:6px;border-radius:3px;background:var(--slate);overflow:hidden}
 .lab-bar>span{display:block;height:100%;border-radius:3px;background:var(--mint)}
