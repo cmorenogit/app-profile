@@ -1,0 +1,33 @@
+---
+/** One use of agents: the problem on one side, the result and the decision on the other. */
+interface Props {
+  id: string;
+  tag: string;
+  title: string;
+  body: string;
+  proofTag: string;
+  /** Static copy that may contain inline emphasis. */
+  result: string;
+  why: string;
+  /** Panel of the `job` group. Without it the case is always visible. */
+  panel?: string;
+  hidden?: boolean;
+}
+
+const { id, tag, title, body, proofTag, result, why, panel, hidden } = Astro.props;
+---
+
+<article class="job" id={id} data-panel={panel && 'job'} data-value={panel} aria-labelledby={`${id}-heading`} hidden={hidden}>
+  <div class="job-copy">
+    <p class="tag">{tag}</p>
+    <h3 id={`${id}-heading`}>{title}</h3>
+    <p>{body}</p>
+    <slot name="link" />
+  </div>
+  <div class="proof-box night">
+    <p class="tag">{proofTag}</p>
+    <p class="result" set:html={result} />
+    <p class="why">{why}</p>
+  </div>
+  <slot />
+</article>

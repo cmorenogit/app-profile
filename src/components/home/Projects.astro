@@ -30,7 +30,6 @@ const waveform = [
       <h2>Scribe</h2>
       <h3>{scribe.question}</h3>
       {scribe.body.map((text) => <p>{text}</p>)}
-      <button type="button" class="link tint" data-open="prueba" aria-haspopup="dialog">{scribe.cta} <Icon name="arrow" /></button>
     </div>
     <div class="scene night" role="group" aria-label={scribe.meeting}>
       <div class="meeting-head"><span class="tag">{scribe.meeting}</span><span class="scene-mark" aria-hidden="true">Scribe</span></div>
@@ -46,16 +45,10 @@ const waveform = [
                   ))}
                 </svg>
               )}
-              <div class="voice-label">{scribe[stage].voice}</div>
               <p>{scribe[stage].said}</p>
-              <div class="voice-label mine">{scribe[stage].mine}</div>
-              <p set:html={scribe[stage].reply} />
             </div>
           ))
         }
-      </div>
-      <div class="outcomes" aria-live="polite" aria-atomic="true">
-        {stages.map((stage) => <p class="outcome" data-panel="scene" data-value={stage} hidden={stage !== 'live'} set:html={scribe[stage].outcome} />)}
       </div>
     </div>
   </article>
@@ -78,9 +71,7 @@ const waveform = [
         <div class="reads">
           {statusline.reads.map(([label, value], i) => <div class:list={{ limit: i === 1 }}><span>{label}</span><i aria-hidden="true" style={`--fill:${fills[i]}`}></i><b>{value}</b></div>)}
         </div>
-        <p class="key">{statusline.key}</p>
       </div>
-      <p class="consequence" set:html={statusline.consequence} />
     </div>
   </article>
 </section>

@@ -18,7 +18,6 @@ const names = ['ubero', 'daless', 'vinacer'] as const;
         <p class="tag">{t.tag}</p>
         <h2>{t.heading}</h2>
       </div>
-      <p>{t.lead}</p>
     </div>
     <div class="collection">
       {
@@ -37,9 +36,6 @@ const names = ['ubero', 'daless', 'vinacer'] as const;
                 <span class="expand"><Icon name="frame" /> {t.open}</span>
               </button>
               <p>{item.body}</p>
-              <button type="button" class="web-proof" data-detail={name} aria-haspopup="dialog">
-                <span>{item.cta}</span> <Icon name="arrow" />
-              </button>
             </article>
           );
         })

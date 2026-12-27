@@ -1,7 +1,6 @@
 /** Interactions of the home page. All content is in the HTML; this only toggles it. */
 import { track } from '@vercel/analytics';
 import { LANG_COOKIE } from '@/i18n/preference';
-import { breakEven } from '@/lib/break-even';
 import type { Media } from '@/data/home/media';
 
 type Device = 'mobile' | 'desktop';
@@ -11,15 +10,9 @@ type MessageMode = { subject: string; question: string; placeholder: string; gre
 
 interface HomeData {
   lang: 'en' | 'es';
-  works: Record<string, { title: string; proof: string; shots: Shot[] }>;
+  works: Record<string, { title: string; shots: Shot[] }>;
   devices: Record<Device, string>;
-  studio: {
-    enlarge: string;
-    heading: string;
-    fitHeading: string;
-    views: Record<string, StudioView>;
-  };
-  calculator: Record<string, string>;
+  studio: { enlarge: string; views: Record<string, StudioView> };
   message: { required: string; modes: Record<string, MessageMode> };
 }
 
@@ -60,6 +53,7 @@ function focusOn(node: HTMLElement) {
 function jump(id: string) {
   const target = by(id);
   if (!target) return;
+  target.closest('details')?.setAttribute('open', '');
   focusOn(target);
   if (id === 'portada') window.scrollTo({ top: 0, behavior: 'instant' });
   else target.scrollIntoView({ block: 'start', behavior: 'instant' });
@@ -130,6 +124,7 @@ for (const link of all<HTMLAnchorElement>('a[href^="#"]')) {
     if (!isPlainClick(e)) return;
     e.preventDefault();
     const id = link.hash.slice(1);
+    if (link.dataset.stage) select('scene', link.dataset.stage);
     const dialog = link.closest('dialog');
     if (dialog) dismiss(dialog, id);
     else visit(id);
@@ -177,23 +172,10 @@ for (const group of all('.job-nav,.switch,.stages,.tabs')) {
 
 for (const opener of all('[data-open]')) {
   opener.addEventListener('click', () => {
-    const { open, case: topic } = opener.dataset;
-    if (open === 'barra') select('bar', 'full');
-    if (topic) {
-      select('case', topic);
-      const section = document.querySelector<HTMLElement>(
-        `[data-panel="case"][data-value="${topic}"]`,
-      )!;
-      put('encargo-heading', section.dataset.heading!);
-    }
-    show(open!, opener);
+    if (opener.dataset.open === 'barra') select('bar', 'full');
+    show(opener.dataset.open!, opener);
   });
 }
-
-onClick('from-scribe', () => {
-  select('scene', 'after');
-  dismiss(by<HTMLDialogElement>('prueba'), 'scribe');
-});
 
 /* Images */
 
@@ -213,7 +195,6 @@ function setImage(img: HTMLImageElement, media: Media) {
 /* Website gallery */
 
 const gallery = by<HTMLDialogElement>('galeria');
-const detail = by<HTMLDialogElement>('detalle');
 const largeImage = by<HTMLImageElement>('large-image');
 const frame = largeImage.parentElement!;
 let work = 'ubero';
@@ -223,14 +204,11 @@ let device: Device = 'mobile';
 const defaultDevice = (): Device => (by('portada').clientWidth < 650 ? 'mobile' : 'desktop');
 
 function renderGallery() {
-  const { title, proof, shots } = data.works[work];
+  const { title, shots } = data.works[work];
   const current = shots[shot];
   put('galeria-heading', title);
-  by('gallery-proof').querySelector('span')!.textContent = proof;
   for (const tab of all('[data-shot]')) {
     const i = Number(tab.dataset.shot);
-    tab.hidden = i >= shots.length;
-    if (tab.hidden) continue;
     tab.textContent = shots[i].label;
     press(tab, i === shot);
   }
@@ -250,25 +228,16 @@ for (const event of ['load', 'error']) {
   largeImage.addEventListener(event, () => frame.removeAttribute('aria-busy'));
 }
 
-function openGallery(name: string, index: number, origin: HTMLElement) {
+function openGallery(name: string, origin: HTMLElement) {
   work = name;
-  shot = index;
+  shot = 0;
   device = defaultDevice();
   renderGallery();
   show('galeria', origin);
 }
 
-function openDetail(name: string, origin: HTMLElement) {
-  put('detalle-heading', data.works[name].title);
-  select('web', name);
-  select('route', 'visible');
-  select('names', 'one');
-  select('food', 'cocoa');
-  show('detalle', origin);
-}
-
 for (const card of all('[data-gallery]')) {
-  card.addEventListener('click', () => openGallery(card.dataset.gallery!, 0, card));
+  card.addEventListener('click', () => openGallery(card.dataset.gallery!, card));
 }
 for (const tab of all('[data-device]')) {
   tab.addEventListener('click', () => {
@@ -282,37 +251,12 @@ for (const tab of all('[data-shot]')) {
     renderGallery();
   });
 }
-for (const button of all('[data-detail]')) {
-  if (button instanceof HTMLButtonElement) {
-    button.addEventListener('click', () => openDetail(button.dataset.detail!, button));
-  }
-}
-
-// Gallery and detail link to each other. Going back closes the top one instead of stacking.
-onClick('gallery-proof', () => {
-  if (detail.open) dismiss(gallery);
-  else openDetail(work, by('gallery-proof'));
-});
-onClick('see-catalog', () => {
-  if (!gallery.open) {
-    openGallery('daless', 2, by('see-catalog'));
-    return;
-  }
-  dismiss(detail);
-  work = 'daless';
-  shot = 2;
-  renderGallery();
-  focusOn(gallery.querySelector<HTMLElement>('[data-shot="2"]')!);
-});
-
-/* 3D workshop viewer: two independent sets of images that never advance on their own */
+/* 3D workshop viewer */
 
 const studio = by<HTMLDialogElement>('ampliar');
 const canvas = by('studio-canvas');
 const zoomKey = by('zoom-photo');
 const closeUp = by<HTMLImageElement>('close-up');
-const productViews = ['keychain', 'series', 'relief'];
-const fitViews = ['base', 'lift', 'fit'];
 let grip: { id: number; x: number; y: number } | null = null;
 
 function showProduct(view: string) {
@@ -322,7 +266,7 @@ function showProduct(view: string) {
   setImage(sample, image);
   sample.alt = alt;
   opener.dataset.studio = view;
-  opener.setAttribute('aria-label', `${data.studio.enlarge}: ${alt}`);
+  opener.setAttribute('aria-label', `${data.studio.enlarge}. ${alt}`);
   put('sample-caption', caption);
 }
 
@@ -353,18 +297,11 @@ function zoom(enable: boolean) {
 }
 
 function enlarge(view: string) {
-  const isFit = fitViews.includes(view);
-  const views = isFit ? fitViews : productViews;
   const { alt, detail: text, image } = data.studio.views[view];
-  put('ampliar-heading', isFit ? data.studio.fitHeading : data.studio.heading);
   closeUp.src = image.src;
   closeUp.alt = alt;
   put('view-caption', text);
-  all('[data-enlarged]').forEach((button, i) => {
-    button.dataset.enlarged = views[i];
-    button.textContent = data.studio.views[views[i]].label;
-    press(button, views[i] === view);
-  });
+  for (const button of all('[data-enlarged]')) press(button, button.dataset.enlarged === view);
   zoom(false);
 }
 
@@ -421,67 +358,6 @@ canvas.addEventListener('pointermove', (e) => {
 canvas.addEventListener('lostpointercapture', (e) => {
   if (grip?.id === e.pointerId) releaseGrip();
 });
-
-/* Break-even calculator */
-
-const projection = by<HTMLFormElement>('projection');
-const fields = ['margin', 'cost', 'extra'].map((id) => by<HTMLInputElement>(id));
-const format = (n: number) =>
-  new Intl.NumberFormat(data.lang === 'es' ? 'es-ES' : 'en-US', { useGrouping: true }).format(n);
-const fill = (template: string, values: Record<string, string>) =>
-  template.replace(/\{(\w+)\}/g, (_, key: string) => values[key]);
-
-function calculate() {
-  const text = data.calculator;
-  for (const field of fields) field.setAttribute('aria-invalid', String(!field.validity.valid));
-  const invalid = fields.find((field) => !field.validity.valid);
-  if (invalid) {
-    put('threshold', text.invalid);
-    put(
-      'net',
-      fill(text.invalidField, {
-        max: format(Number(invalid.max)),
-        field: invalid.labels![0].textContent!.trim(),
-      }),
-    );
-    return;
-  }
-  const [margin, cost, extra] = fields.map((field) => field.valueAsNumber);
-  const { needed, net } = breakEven(margin, cost, extra);
-  put(
-    'threshold',
-    needed === null
-      ? text.noMargin
-      : needed === 0
-        ? text.noCost
-        : needed === 1
-          ? text.one
-          : fill(text.many, { n: format(needed) }),
-  );
-  const balance = net === 0 ? text.even : net > 0 ? text.surplus : text.shortfall;
-  put(
-    'net',
-    fill(text.sum, {
-      extra: format(extra),
-      margin: format(margin),
-      cost: format(cost),
-      net: format(net),
-      balance: fill(balance, { n: format(Math.abs(net)) }),
-    }),
-  );
-}
-
-projection.addEventListener('input', calculate);
-projection.addEventListener('submit', (e) => {
-  e.preventDefault();
-  calculate();
-});
-onClick('original-values', () => {
-  projection.reset();
-  calculate();
-  fields[0].focus();
-});
-calculate();
 
 /* Message for LinkedIn. The text never leaves the page: the visitor copies and sends it. */
 

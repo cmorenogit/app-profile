@@ -1,6 +1,6 @@
 ---
 import type { HomeContent } from '@/data/home';
-import Icon from './Icon.astro';
+import AgentCase from './AgentCase.astro';
 import StudioButton from './StudioButton.astro';
 import Toggle from './Toggle.astro';
 
@@ -9,7 +9,10 @@ interface Props {
 }
 
 const { t } = Astro.props;
-const { sales, workshop, development, ...agents } = t.agents;
+const { build, development, meetings, sales, workshop, ...agents } = t.agents;
+const { note, ...testing } = development;
+const { scribe, ...preparing } = meetings;
+const { scope, insight, ...payments } = sales;
 const studioViews = (['keychain', 'series', 'relief'] as const).map((value) => ({
   value,
   label: t.studio.views[value].label,
@@ -28,36 +31,29 @@ const studioViews = (['keychain', 'series', 'relief'] as const).map((value) => (
     class="job-nav"
     set="job"
     label={agents.group}
-    active="sales"
+    active="build"
     options={[
-      { value: 'sales', label: agents.tabs.sales },
-      { value: 'workshop', label: agents.tabs.workshop },
+      { value: 'build', label: agents.tabs.build },
       { value: 'development', label: agents.tabs.development },
+      { value: 'meetings', label: agents.tabs.meetings },
     ]}
   />
   <div class="cases">
-    <article class="job" id="caso-ventas" data-panel="job" data-value="sales" aria-labelledby="sale-question">
-      <div class="job-copy">
-        <p class="tag">{sales.tag}</p>
-        <h3 id="sale-question">{sales.title}</h3>
-        <p>{sales.body}</p>
-        <button type="button" class="link tint" data-open="encargo" data-case="sales" aria-haspopup="dialog">{sales.cta} <Icon name="arrow" /></button>
-      </div>
-      <div class="proof-box night">
-        <p class="tag">{sales.proofTag}</p>
-        <p class="fine scope">{sales.scope}</p>
-        <table class="ledger">
-          <caption>{sales.caption}</caption>
-          <thead><tr>{sales.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
-          <tbody>
-            {sales.rows.map(([label, first, second]) => <tr><th scope="row">{label}</th><td>{first}</td><td>{second}</td></tr>)}
-          </tbody>
-          <tfoot><tr><th scope="row">{sales.total[0]}</th><td>{sales.total[1]}</td><td>{sales.total[2]}</td></tr></tfoot>
-        </table>
-        <div class="insight"><p set:html={sales.insight} /></div>
-      </div>
-    </article>
-    <article class="job" id="caso-taller" data-panel="job" data-value="workshop" aria-labelledby="shop-question" hidden>
+    <AgentCase id="caso-software" panel="build" {...build} />
+    <AgentCase id="caso-desarrollo" panel="development" hidden {...testing}>
+      <details id="nota-revision">
+        <summary><span>{note.label}</span></summary>
+        {note.body.map((text) => <p>{text}</p>)}
+      </details>
+    </AgentCase>
+    <AgentCase id="caso-reuniones" panel="meetings" hidden {...preparing}>
+      <a slot="link" class="scribe-jump" href="#scribe" data-stage="before">{scribe} <span aria-hidden="true">↓</span></a>
+    </AgentCase>
+  </div>
+  <details id="otros-usos">
+    <summary>{agents.more}</summary>
+    <AgentCase id="caso-ventas" {...payments} result={insight} why={scope} />
+    <article class="job" id="caso-taller" aria-labelledby="shop-question">
       <div class="job-copy studio-head">
         <p class="tag">{workshop.tag}</p>
         <h3 id="shop-question">{workshop.title}</h3>
@@ -68,59 +64,10 @@ const studioViews = (['keychain', 'series', 'relief'] as const).map((value) => (
           <Toggle class="switch dark-switch studio-bar" set="product" label={workshop.viewsGroup} active="series" controls="sample" options={studioViews} />
           <figcaption aria-live="polite" aria-atomic="true" id="sample-caption">{t.studio.views.series.caption}</figcaption>
         </figure>
-        <p class="result"><b>{workshop.result}</b></p>
-        <p class="fine">{workshop.estimate}</p>
       </div>
       <div class="job-copy studio-story">
-        {workshop.body.map((text) => <p set:html={text} />)}
-        <button type="button" class="link tint" data-open="encargo" data-case="workshop" aria-haspopup="dialog">{workshop.cta} <Icon name="arrow" /></button>
+        {workshop.body.map((text) => <p>{text}</p>)}
       </div>
     </article>
-    <article class="job" id="caso-desarrollo" data-panel="job" data-value="development" aria-labelledby="dev-question" hidden>
-      <div class="job-copy">
-        <p class="tag">{development.tag}</p>
-        <h3 id="dev-question">{development.title}</h3>
-        <p>{development.body}</p>
-        <button type="button" class="link tint" data-open="encargo" data-case="development" aria-haspopup="dialog">{development.cta} <Icon name="arrow" /></button>
-      </div>
-      <div class="proof-box night">
-        <p class="tag">{development.proofTag}</p>
-        <p class="result">{development.result}</p>
-        <p class="why">{development.why}</p>
-        <Toggle
-          class="switch dark-switch"
-          set="test"
-          label={development.group}
-          active="before"
-          controls="test-result"
-          options={[
-            { value: 'before', label: development.before.label },
-            { value: 'after', label: development.after.label },
-          ]}
-        />
-        <div id="test-result" aria-live="polite" aria-atomic="true">
-          <div data-panel="test" data-value="before">
-            <p class="signal" set:html={development.before.signal} />
-            <p class="why">{development.before.body}</p>
-          </div>
-          <div data-panel="test" data-value="after" hidden>
-            <p class="signal" set:html={development.after.signal} />
-            <p class="why">{development.after.body}</p>
-          </div>
-        </div>
-      </div>
-    </article>
-  </div>
-  <div class="job-bridge" data-panel="job" data-value="sales">
-    <div><span class="tag">{sales.bridgeTag}</span><p>{sales.bridge}</p></div>
-    <button type="button" class="link tint" data-open="rentabilidad" aria-haspopup="dialog">{sales.bridgeCta} <Icon name="arrow" /></button>
-  </div>
-  <div class="job-bridge" data-panel="job" data-value="workshop" hidden>
-    <p>{workshop.bridge}</p>
-    <button type="button" class="link tint" data-detail="vinacer" aria-haspopup="dialog">{workshop.bridgeCta} <Icon name="arrow" /></button>
-  </div>
-  <div class="job-bridge" data-panel="job" data-value="development" hidden>
-    <p>{development.bridge}</p>
-    <a href="#scribe" class="link tint">{development.bridgeCta} <Icon name="arrow" /></a>
-  </div>
+  </details>
 </section>

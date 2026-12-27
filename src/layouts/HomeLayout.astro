@@ -36,7 +36,8 @@ const url = new URL(Astro.url.pathname, SITE).href;
     <noscript>
       <style is:inline>
         .job[hidden] { display: grid !important; }
-        .job-nav, .job-bridge, .hamburger, [data-open], [data-detail], [data-message], .consult,
+        .scenes [data-panel] { visibility: visible !important; grid-area: auto !important; }
+        .job-nav, .hamburger, [data-open], [data-message], .consult,
         .switch, .stages, .picture .expand, .studio-open .enlarge { display: none !important; }
       </style>
     </noscript>

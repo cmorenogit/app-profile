@@ -2,7 +2,6 @@
 import type { HomeContent } from '@/data/home';
 import { statuslineImages } from '@/data/home/media';
 import Dialog from '../Dialog.astro';
-import Evidence from '../Evidence.astro';
 import Toggle from '../Toggle.astro';
 
 interface Props {
@@ -35,7 +34,5 @@ const formats = [
         ))
       }
     </div>
-    <Evidence items={t.evidence} />
-    <p class="note">{t.note}</p>
   </div>
 </Dialog>
