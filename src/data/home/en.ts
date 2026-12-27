@@ -5,7 +5,7 @@ export const en: HomeContent = {
   meta: {
     title: 'César Moreno · Product engineer: AI agents and websites',
     description:
-      'I build AI agents and websites from Lima, Peru. 13 years building software. See how I design and test them, and how I decide what to automate.',
+      'I build AI agents and websites. 13 years building software. See how I design and test them, and how I decide what to automate.',
   },
   a11y: {
     skip: 'Skip to the case studies',

@@ -1,6 +1,6 @@
 # César Moreno — Product engineer · AI Engineering
 
-> César Moreno builds AI agents and websites from Lima, Peru. Systems engineer with 13 years building software.
+> César Moreno builds AI agents and websites. Systems engineer with 13 years building software.
 
 ## About
 
@@ -24,7 +24,7 @@ Before writing code, he talks to the people who will use the product. When he ad
 
 ## Personal projects
 
-- Scribe: meeting assistant to look back at what was just said and check what was agreed when the meeting ends.
+- Scribe: meeting assistant to look back at what was just said and check what he agreed to do when the meeting ends.
 - [Claude Statusline](https://github.com/cmorenogit/claude-statusline): open-source status bar that shows Claude Code usage and when the limits reset.
 
 ## Links

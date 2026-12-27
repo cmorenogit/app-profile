@@ -7,7 +7,7 @@ export const es = {
   meta: {
     title: 'César Moreno · Ingeniero de producto: agentes de IA y webs',
     description:
-      'Desarrollo agentes de IA y sitios web desde Lima, Perú. 13 años creando software. Mira cómo los diseño, los pruebo y decido qué automatizar.',
+      'Desarrollo agentes de IA y sitios web. 13 años creando software. Mira cómo los diseño, los pruebo y decido qué automatizar.',
   },
   a11y: {
     skip: 'Saltar a los casos',
