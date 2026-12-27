@@ -3,6 +3,7 @@ import vercel from '@astrojs/vercel';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { HOME_UPDATED } from './src/data/home/updated.ts';
 
 export default defineConfig({
   site: 'https://cesarmoreno.dev',
@@ -22,7 +23,11 @@ export default defineConfig({
     sitemap({
       filter: (page) => !page.includes('/api/'),
       // Same form as the canonical URLs: no trailing slash except for the root.
-      serialize: (item) => ({ ...item, url: item.url.replace(/(\.dev\/.+)\/$/, '$1') }),
+      serialize: (item) => {
+        const url = item.url.replace(/(\.dev\/.+)\/$/, '$1');
+        const isHome = /\.dev\/(es)?$/.test(url);
+        return { ...item, url, ...(isHome && { lastmod: HOME_UPDATED }) };
+      },
     }),
   ],
   vite: {

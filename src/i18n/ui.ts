@@ -8,7 +8,7 @@ export const defaultLang = 'en';
 export const ui = {
   en: {
     // Meta
-    'meta.projects.title': 'Projects — Cesar Moreno',
+    'meta.projects.title': 'Projects — César Moreno',
     'meta.projects.description':
       "Things I've built — AI tooling, developer tools and production systems.",
 
@@ -22,7 +22,7 @@ export const ui = {
     'common.backHome': 'Back to home',
 
     // Playground page
-    'meta.playground.title': 'AI Playground | Cesar Moreno',
+    'meta.playground.title': 'AI Playground | César Moreno',
     'meta.playground.description':
       'Interactive AI demos running entirely in your browser. No server, no data collection — powered by Transformers.js.',
     'playground.heading': 'AI Playground',
@@ -33,16 +33,16 @@ export const ui = {
     'playground.privacy.badge': '100% private — runs on your device',
 
     // Uses page
-    'meta.uses.title': 'Uses | Cesar Moreno',
+    'meta.uses.title': 'Uses | César Moreno',
     'meta.uses.description':
-      'Tools, technologies, and setup I use daily as a Full Stack Engineer specializing in AI agents and automation.',
+      'Tools, technologies, and setup I use daily as a product engineer who builds AI agents and websites.',
     'uses.heading': 'Uses',
     'uses.intro.pre':
       'Tools and technologies I use daily to build AI systems and ship production software. Inspired by ',
     'uses.intro.link': 'uses.tech',
 
     // Archive page
-    'meta.archive.title': 'Archive | Cesar Moreno',
+    'meta.archive.title': 'Archive | César Moreno',
     'meta.archive.description':
       "A comprehensive list of projects I've worked on.",
     'archive.heading': 'All Projects',
@@ -57,7 +57,7 @@ export const ui = {
   },
   es: {
     // Meta
-    'meta.projects.title': 'Proyectos — Cesar Moreno',
+    'meta.projects.title': 'Proyectos — César Moreno',
     'meta.projects.description':
       'Lo que he construido: soluciones de IA, herramientas para desarrolladores y sistemas en producción.',
 
@@ -71,7 +71,7 @@ export const ui = {
     'common.backHome': 'Volver al inicio',
 
     // Playground page
-    'meta.playground.title': 'AI Playground | Cesar Moreno',
+    'meta.playground.title': 'AI Playground | César Moreno',
     'meta.playground.description':
       'Demos interactivos de IA que se ejecutan por completo en tu navegador. Sin servidor, sin recolección de datos, con Transformers.js.',
     'playground.heading': 'AI Playground',
@@ -82,16 +82,16 @@ export const ui = {
     'playground.privacy.badge': '100% privado — se ejecuta en tu dispositivo',
 
     // Uses page
-    'meta.uses.title': 'Lo que uso | Cesar Moreno',
+    'meta.uses.title': 'Lo que uso | César Moreno',
     'meta.uses.description':
-      'Herramientas, tecnologías y setup que uso a diario como Full Stack Engineer especializado en agentes de IA y automatización.',
+      'Herramientas, tecnologías y setup que uso a diario como ingeniero de producto que desarrolla agentes de IA y sitios web.',
     'uses.heading': 'Lo que uso',
     'uses.intro.pre':
       'Herramientas y tecnologías que uso a diario para construir sistemas de IA y llevar software a producción. Inspirado por ',
     'uses.intro.link': 'uses.tech',
 
     // Archive page
-    'meta.archive.title': 'Archivo | Cesar Moreno',
+    'meta.archive.title': 'Archivo | César Moreno',
     'meta.archive.description':
       'Una lista completa de los proyectos en los que he trabajado.',
     'archive.heading': 'Todos los proyectos',
