@@ -3,9 +3,9 @@ import type { HomeContent } from './es';
 /** English copy of the home page. Keep it in step with the approved text in `es.ts`. */
 export const en: HomeContent = {
   meta: {
-    title: 'César Moreno · Product Engineering and AI Engineering',
+    title: 'César Moreno · Product engineer: AI agents and websites',
     description:
-      'I’m a systems engineer with 13 years of experience building software. See how I design and test AI agents and websites, and how I decide what to automate.',
+      'I build AI agents and websites from Lima, Peru. 13 years building software. See how I design and test them, and how I decide what to automate.',
   },
   a11y: {
     skip: 'Skip to the case studies',
@@ -150,7 +150,7 @@ export const en: HomeContent = {
       ubero: {
         name: 'Ubero',
         status: 'Live',
-        openLabel: 'See website screenshots of Ubero',
+        openLabel: 'View screenshots of the Ubero website',
         coverAlt: 'Crop fields and the Ubero logo.',
         body:
           'I designed and built a food catalog where buyers can compare products and request quotes.',
@@ -158,14 +158,14 @@ export const en: HomeContent = {
       daless: {
         name: 'D’Aless Med',
         status: 'Live',
-        openLabel: 'See website screenshots of D’Aless Med',
+        openLabel: 'View screenshots of the D’Aless Med website',
         coverAlt: 'A stethoscope and the D’Aless Med logo.',
         body: 'I built a medical supplies catalog the sales team can update themselves.',
       },
       vinacer: {
         name: 'Vinacer',
         status: 'In progress',
-        openLabel: 'See website screenshots of Vinacer, in progress',
+        openLabel: 'View screenshots of the Vinacer website, in progress',
         coverAlt: 'The Vinacer logo on a pink background.',
         body:
           'I’m building a gift shop where shoppers will be able to personalize each item with a different name.',
