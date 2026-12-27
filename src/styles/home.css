@@ -539,7 +539,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .cover{overflow-x:clip}
 .job-nav{flex-wrap:wrap}
 .job-nav button{flex:none}
-:is(.stages,.job-nav,.studio-bar) button{overflow-wrap:anywhere;hyphens:auto}
+:is(.stages,.job-nav,.studio-bar) button{overflow-wrap:anywhere}
 .reads>div{grid-template-columns:minmax(0,7.1em) minmax(0,1fr) max-content}
 .reads>div>span{white-space:normal}
 /* Agent cases: three tabs in one row, plus two disclosures. */
