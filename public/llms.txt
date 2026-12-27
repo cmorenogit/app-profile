@@ -1,34 +1,37 @@
 # César Moreno — Product engineer · AI Engineering
 
-> I design and build websites and apps. I create AI agents and connect them to a company's systems. 13 years building software.
+> César Moreno builds AI agents and websites from Lima, Peru. Systems engineer with 13 years building software.
 
 ## About
 
-Systems engineer specializing in product engineering and AI Engineering. Principal Engineer · AI Systems & Product at Apprecio. Works in Spanish and English.
+Systems engineer specializing in product engineering and AI engineering. Principal Engineer · AI Systems & Product at Apprecio. Works in Spanish and English.
 
-## Agents: what is delegated and what a person decides
+Before writing code, he talks to the people who will use the product. When he adds AI, he decides what an agent can do on its own and when it needs to ask for approval.
 
-- Sales and payments: an agent connected to Telegram and a shop's cash register reads receipts, looks for duplicates and suggests which order a payment belongs to. It records the payment only after the team confirms.
-- 3D workshop: an agent generated 22 bases and 22 raised names for a batch of custom keychains, after the fit was tested and approved by hand.
-- Development: agents read a task, propose a plan, code and test the change once the plan is approved, and a separate agent reviews the code.
+## How he works with AI agents
+
+- Building software: independent tasks are split between agents. One writes the code and another checks the result against the original request.
+- Testing changes: one agent goes through the site as a visitor would, and another checks how the system responds if the visitor gets stuck.
+- Preparing for meetings: one agent finds the decisions from the last meeting and another checks progress, to see what is still open.
+- Gift shop payments: an agent connected to Telegram and the shop's sales system reads each receipt and suggests a matching order. It records a payment only after the shop confirms it.
+- 3D printing workshop: from one tested keychain design and a list of names, an agent generated 22 models for 3D printing.
 
 ## Websites
 
-- Ubero: product catalog with filters and an editor the client runs on their own. Live.
-- D'Aless Med: 104 products migrated to a panel run by the sales team, with old links redirected. Live.
-- Vinacer: personalized gift shop. In progress.
+- Ubero: food catalog where buyers can compare products and request quotes. Live.
+- D'Aless Med: medical supplies catalog the sales team can update themselves. Live.
+- Vinacer: gift shop where shoppers will be able to personalize each item with a different name. In progress.
 
 ## Personal projects
 
-- Scribe: prepares meetings and consults AI agents while listening. Hex does the live transcription.
-- Claude Statusline: status bar for Claude Code with project, branch, model, context and usage quotas.
-  https://github.com/cmorenogit/claude-statusline
+- Scribe: meeting assistant to look back at what was just said and check what was agreed when the meeting ends.
+- [Claude Statusline](https://github.com/cmorenogit/claude-statusline): open-source status bar that shows Claude Code usage and when the limits reset.
 
 ## Links
 
-- Home (English): https://cesarmoreno.dev
-- Home (Spanish): https://cesarmoreno.dev/es
-- Projects: https://cesarmoreno.dev/projects
-- AI Playground: https://cesarmoreno.dev/playground
-- LinkedIn: https://linkedin.com/in/morenodev
-- GitHub: https://github.com/cmorenogit
+- [Home (English)](https://cesarmoreno.dev/)
+- [Home (Spanish)](https://cesarmoreno.dev/es)
+- [Projects](https://cesarmoreno.dev/projects)
+- [AI Playground](https://cesarmoreno.dev/playground)
+- [LinkedIn](https://linkedin.com/in/morenodev)
+- [GitHub](https://github.com/cmorenogit)
