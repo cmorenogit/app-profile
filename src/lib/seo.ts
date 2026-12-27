@@ -75,10 +75,10 @@ export function homeJsonLd(t: HomeContent, url: string, lang: string) {
         })),
       ),
       itemList(t.projects.label, [
-        { name: 'Scribe', description: t.projects.scribe.body[0], url: `${url}#scribe` },
+        { name: 'Scribe', description: t.projects.scribe.body.join(' '), url: `${url}#scribe` },
         {
           name: 'Claude Statusline',
-          description: t.projects.statusline.body[0],
+          description: t.projects.statusline.body.join(' '),
           url: STATUSLINE_URL,
         },
       ]),
