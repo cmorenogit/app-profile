@@ -24,7 +24,7 @@ export const ui = {
     // Playground page
     'meta.playground.title': 'AI Playground | César Moreno',
     'meta.playground.description':
-      'Try five AI models in your browser: sentiment, summaries, images, search by meaning and speech to text. They run on your device.',
+      'Draw a digit, check a simulated payment and teach a model to route customer messages. Try all three in your browser.',
 
     // Uses page
     'meta.uses.title': 'Uses | César Moreno',
@@ -67,7 +67,7 @@ export const ui = {
     // Playground page
     'meta.playground.title': 'AI Playground | César Moreno',
     'meta.playground.description':
-      'Prueba cinco modelos de IA en tu navegador: sentimiento, resúmenes, imágenes, búsqueda por significado y voz a texto. Funcionan en tu dispositivo.',
+      'Dibuja un número, revisa un pago simulado y enseña a un modelo a clasificar mensajes de clientes. Prueba los tres casos en tu navegador.',
 
     // Uses page
     'meta.uses.title': 'Lo que uso | César Moreno',

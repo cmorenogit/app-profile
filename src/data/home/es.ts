@@ -92,6 +92,7 @@ export const es = {
       scribe: 'Ver cómo uso Scribe',
     },
     more: 'Otros usos en ventas y diseño 3D',
+    playground: 'Probar la IA en el Playground',
     sales: {
       tag: 'Tienda de regalos',
       title: 'Saber cuánto queda por cobrar',

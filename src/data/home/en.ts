@@ -90,6 +90,7 @@ export const en: HomeContent = {
       scribe: 'See how I use Scribe',
     },
     more: 'More uses in sales and 3D design',
+    playground: 'Try the AI Playground',
     sales: {
       tag: 'Gift shop',
       title: 'Keeping track of what customers still owe',

@@ -42,14 +42,17 @@ const other: Lang = lang === 'es' ? 'en' : 'es';
           </div>
         </header>
         <section class="lab-hero" aria-labelledby="title">
-          <p class="tag">{hero.tag}</p>
-          <h1 id="title">{hero.title[0]}<br /><span>{hero.title[1]}</span></h1>
+          <div>
+            <p class="tag">{hero.tag}</p>
+            <h1 id="title">{hero.title[0]} <span>{hero.title[1]}<svg aria-hidden="true" viewBox="0 0 182 18" preserveAspectRatio="none"><path d="M2 13C35 4 115 1 166 5S117 10 84 15" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.5"/></svg></span></h1>
+          </div>
           <p>{hero.intro}</p>
         </section>
       </div>
     </div>
     <main id="demos" tabindex="-1">
       <div class="page">
+        <noscript><p>{hero.js}</p></noscript>
         <PlaygroundApp lang={lang} client:load />
       </div>
     </main>

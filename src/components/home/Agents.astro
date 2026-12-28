@@ -1,5 +1,7 @@
 ---
 import type { HomeContent } from '@/data/home';
+import Icon from './Icon.astro';
+import { getLangFromUrl } from '@/i18n/utils';
 import AgentCase from './AgentCase.astro';
 import StudioButton from './StudioButton.astro';
 import Toggle from './Toggle.astro';
@@ -70,4 +72,7 @@ const studioViews = (['keychain', 'series', 'relief'] as const).map((value) => (
       </div>
     </article>
   </details>
+  <a class="link tint" href={getLangFromUrl(Astro.url) === 'es' ? '/es/playground' : '/playground'}>
+    {agents.playground} <Icon name="arrow" />
+  </a>
 </section>
